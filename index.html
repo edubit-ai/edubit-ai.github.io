@@ -37,6 +37,19 @@ header p { color: var(--soft); }
 main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .panel { background: var(--paper); border-radius: 18px; padding: 24px; min-width: 0; }
 
+/* Guide */
+#guide { position: sticky; top: 10px; z-index: 5; margin-bottom: 20px; padding: 18px 24px; background: var(--paper); border: 2px solid var(--gold); border-radius: 18px; box-shadow: 0 8px 24px rgb(15 39 36 / .16); }
+.guide-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.guide-count { color: var(--soft); font-weight: 500; }
+#guide h2 { margin: 2px 0 6px; }
+#guide ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+#guideClose { min-height: 36px; padding: 4px 12px; }
+.guide-buttons { display: flex; gap: 10px; }
+.guide-bar { flex: 1; display: flex; gap: 6px; max-width: 320px; }
+.guide-bar i { flex: 1; height: 8px; border-radius: 4px; background: var(--line); }
+.guide-bar i.done { background: var(--board); }
+.target { outline: 4px solid var(--gold); outline-offset: 4px; }
+
 /* Model */
 #setup { width: 100%; min-height: 390px; display: grid; place-content: center; gap: 8px; padding: 24px; background: transparent; border: 3px dashed var(--line); border-radius: 12px; color: var(--soft); font-weight: 400; }
 #setup:hover:enabled { border-color: var(--board); background: var(--page); }
@@ -88,6 +101,8 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
   main, .code-panel { grid-template-columns: minmax(0, 1fr); }
   .wrap { padding: 16px 12px 40px; }
   .panel { padding: 18px; }
+  #guide { padding: 14px 16px; font-size: .95rem; }
+  .target { outline-offset: 0; }
 }
 </style>
 </head>
@@ -96,10 +111,29 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
   <header>
     <h1>Teachable Machine to micro:bit</h1>
     <p>The camera recognizes, the micro:bit reacts.</p>
+    <button class="plain" id="guideOpen" type="button" hidden>Show guide</button>
   </header>
 
+  <section id="guide" aria-label="Step by step guide">
+    <div class="guide-row">
+      <span class="guide-count" id="guideCount"></span>
+      <button class="plain" id="guideClose" type="button">Hide guide</button>
+    </div>
+    <div aria-live="polite">
+      <h2 id="guideTitle"></h2>
+      <ol id="guideText"></ol>
+    </div>
+    <div class="guide-row" style="margin-top:14px">
+      <div class="guide-bar" id="guideBar" aria-hidden="true"></div>
+      <div class="guide-buttons">
+        <button class="plain" id="guideBack" type="button">Back</button>
+        <button class="gold" id="guideNext" type="button">Next</button>
+      </div>
+    </div>
+  </section>
+
   <main>
-    <section class="panel" aria-label="Model">
+    <section class="panel" id="modelPanel" aria-label="Model">
       <button id="setup" type="button">
         <span class="start-title" id="startTitle">Start</span>
         <span>Click here to enter your model link</span>
@@ -122,7 +156,7 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
       </div>
     </section>
 
-    <section class="board" aria-label="micro:bit">
+    <section class="board" id="boardPanel" aria-label="micro:bit">
       <h2>micro:bit</h2>
       <!-- Front of a micro:bit V2. 10 units = 1 mm (board is 51.6 x 42 mm) -->
       <svg class="microbit" viewBox="0 -16 516 436" aria-hidden="true">
@@ -155,7 +189,7 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
       <button class="plain" id="disconnect" type="button" style="width:100%" hidden>Disconnect</button>
     </section>
 
-    <section class="panel code-panel" aria-label="MakeCode code">
+    <section class="panel code-panel" id="codePanel" aria-label="MakeCode code">
       <div>
         <h2>Code for your micro:bit</h2>
         <ol id="codeSteps"></ol>
@@ -506,6 +540,64 @@ async function copy(text, button) {
   setTimeout(() => { button.textContent = label; button.disabled = false; }, 1500);
 }
 
+/* ---------- Guide ---------- */
+const extLink = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
+const GUIDE = [
+  { title: 'Train your model', lines: [
+    `Open ${extLink('https://teachablemachine.withgoogle.com/train', 'Teachable Machine')} and choose Image Project.`,
+    'Make one class for each object. Add one more class for the empty background.',
+    'Record many pictures for each class, then click Train Model.'] },
+  { title: 'Copy your model link', lines: [
+    'In Teachable Machine, click Export Model.',
+    'Choose Tensorflow.js, then click Upload my model.',
+    'Wait for the upload to finish, then copy the link.'] },
+  { title: 'Open your model here', target: '#modelPanel', lines: [
+    'Click Start, paste your link and click OK.',
+    'Click Allow when the browser asks for the camera.'] },
+  { title: 'Test the camera', target: '#modelPanel', lines: [
+    'Show each object to the camera. Its class name appears below the picture.',
+    'If it is often wrong, add more pictures in Teachable Machine and upload the model again.'] },
+  { title: 'Put the code on your micro:bit', target: '#codePanel', lines: [
+    'Choose your board in the list, then click Copy code.',
+    'Follow the steps beside the code to download it with MakeCode.'] },
+  { title: 'Connect the micro:bit', target: '#boardPanel', lines: [
+    'Close the MakeCode tab. If you use EDU:BIT, turn on its power switch.',
+    'Click USB cable or Bluetooth, the same as the code you chose.',
+    'Select your micro:bit in the pop-up and connect.'] },
+  { title: 'Try it', target: '#boardPanel', lines: [
+    'Show an object to the camera. The micro:bit shows the icon for that class.',
+    'On EDU:BIT, class 1 lights red, class 2 yellow and class 3 green.'] },
+];
+let guideStep = 0;
+function showStep(n, scroll) {
+  guideStep = Math.max(0, Math.min(GUIDE.length - 1, n));
+  const step = GUIDE[guideStep], last = guideStep === GUIDE.length - 1;
+  $('guide').hidden = false; $('guideOpen').hidden = true;
+  $('guideCount').textContent = `Step ${guideStep + 1} of ${GUIDE.length}`;
+  $('guideTitle').textContent = step.title;
+  $('guideText').innerHTML = step.lines.map(l => `<li>${l}</li>`).join('');
+  $('guideBack').disabled = guideStep === 0;
+  $('guideNext').textContent = last ? 'Finish' : 'Next';
+  [...$('guideBar').children].forEach((el, i) => el.classList.toggle('done', i <= guideStep));
+  document.querySelectorAll('.target').forEach(el => el.classList.remove('target'));
+  const target = step.target && document.querySelector(step.target);
+  target?.classList.add('target');
+  try { sessionStorage.setItem('guideStep', guideStep); } catch {}
+  if (scroll) {
+    const top = target ? target.getBoundingClientRect().top + scrollY - $('guide').offsetHeight - 28 : 0;
+    scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+}
+function hideGuide() {
+  $('guide').hidden = true; $('guideOpen').hidden = false;
+  document.querySelectorAll('.target').forEach(el => el.classList.remove('target'));
+}
+$('guideBar').innerHTML = '<i></i>'.repeat(GUIDE.length);
+$('guideBack').onclick = () => showStep(guideStep - 1, true);
+$('guideNext').onclick = () => { if (guideStep === GUIDE.length - 1) { hideGuide(); guideStep = 0; } else showStep(guideStep + 1, true); };
+$('guideClose').onclick = hideGuide;
+$('guideOpen').onclick = () => showStep(guideStep, true);
+
 /* ---------- Start ---------- */
 $('leds').innerHTML = [138, 178, 218, 258, 298].map(y => [177, 217, 257, 298, 338]
   .map(x => `<rect class="led" x="${x - 5}" y="${y - 9}" width="10" height="18" rx="2"/>`).join('')).join('');
@@ -550,6 +642,10 @@ document.addEventListener('visibilitychange', () => {
   if (!stream) return;
   if (document.hidden) setClass(NONE); else keepAwake();
 });
+
+let savedStep = 0;
+try { savedStep = +sessionStorage.getItem('guideStep') || 0; } catch {}
+showStep(savedStep);
 
 const preset = new URLSearchParams(location.search).get('model');
 if (preset) { $('url').value = preset; openModel(preset); }
