@@ -13,7 +13,7 @@
 :root {
   color-scheme: light;
   --page: #e6eeea; --paper: #fbfdfc; --ink: #0f2724; --soft: #4c645f; --line: #bfd0ca;
-  --board: #0d3b36; --board-2: #15504a; --led: #ff4d5e; --gold: #edb93f; --error: #b3202f;
+  --board: #0d3b36; --led: #ff4d5e; --gold: #edb93f; --error: #b3202f;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -67,21 +67,14 @@ details .steps { margin-top: 10px; }
 input[type=range] { width: 100%; accent-color: var(--board); min-height: 30px; }
 
 /* Board */
-.board { background: var(--board); color: #eef8f5; border-radius: 26px; padding: 24px 24px 0; overflow: hidden; }
-.face { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 14px; }
-.btn-dot { width: 40px; height: 40px; border-radius: 8px; background: #b9c9c4; display: grid; place-items: center; flex: none; }
-.btn-dot::after { content: ""; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); }
-.leds { display: grid; grid-template-columns: repeat(5, 12px); gap: 14px 16px; }
-.leds i { width: 12px; height: 20px; border-radius: 3px; background: var(--board-2); }
-.leds i.on { background: var(--led); box-shadow: 0 0 12px var(--led); }
+.board { background: var(--board); color: #eef8f5; border-radius: 26px; padding: 24px; }
+.microbit { display: block; width: 100%; max-width: 440px; margin: 16px auto 18px; font-family: Lexend, system-ui, sans-serif; font-weight: 700; }
+.led { fill: #cfc8c8; }
+.led.on { fill: #ff3b3b; filter: drop-shadow(0 0 5px #ff2020) drop-shadow(0 0 9px #ff2020); }
 .sending { text-align: center; font-size: 1.5rem; font-weight: 700; min-height: 2.3rem; overflow-wrap: anywhere; }
 .status { text-align: center; color: #b9d3cc; margin-bottom: 18px; }
 .status.bad { color: #ffc2c8; }
 .connect { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.pins { display: flex; gap: 5px; margin: 24px -24px 0; padding: 0 14px; }
-.pins i { flex: 1; height: 26px; background: var(--gold); }
-.pins i.big { flex: 4; position: relative; }
-.pins i.big::after { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: var(--board); left: 50%; top: 5px; translate: -50% 0; }
 
 /* Code */
 .code-panel { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 28px; }
@@ -131,9 +124,26 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
 
     <section class="board" aria-label="micro:bit">
       <h2>micro:bit</h2>
-      <div class="face" aria-hidden="true">
-        <span class="btn-dot"></span><div class="leds" id="leds"></div><span class="btn-dot"></span>
-      </div>
+      <!-- Front of a micro:bit V2. 10 units = 1 mm (board is 51.6 x 42 mm) -->
+      <svg class="microbit" viewBox="0 -16 516 436" aria-hidden="true">
+        <defs><clipPath id="boardShape"><rect width="516" height="420" rx="30"/></clipPath></defs>
+        <path d="M211-14h94v18h-94z" fill="#aeb4b6"/><path d="M233-9h50v7h-50z" fill="#7f8689"/>
+        <g clip-path="url(#boardShape)">
+          <path d="M0 0h516v420H0z" fill="#17191a"/>
+          <path d="M0 0h118L0 113zM118 0h60l-60 58zM178 0h30l-30 28z" fill="#19b795"/>
+          <g id="edge"></g>
+        </g>
+        <rect x="220" y="56" width="77" height="41" rx="20.5" fill="none" stroke="#edb93f" stroke-width="10"/>
+        <circle cx="240" cy="76.5" r="5.5" fill="#edb93f"/><circle cx="277" cy="76.5" r="5.5" fill="#edb93f"/>
+        <circle cx="334" cy="98" r="3.5" fill="none" stroke="#edb93f" stroke-width="1.5"/>
+        <g fill="none" stroke="#8d9496" stroke-width="2"><rect x="347.5" y="83" width="7" height="12" rx="3.5" fill="#8d9496"/><path d="M344 91a7 7 0 0 0 14 0M351 98v5M346 103h10"/></g>
+        <g id="leds"></g>
+        <g fill="#a3a9ab"><rect x="25" y="179" width="61" height="61" rx="3"/><rect x="433" y="179" width="61" height="61" rx="3"/></g>
+        <circle cx="55.5" cy="209.5" r="16" fill="#0b0c0c"/><circle cx="463.5" cy="209.5" r="16" fill="#0b0c0c"/>
+        <circle cx="13" cy="209" r="4.5" fill="#fff"/><circle cx="504" cy="209" r="4.5" fill="#fff"/>
+        <path d="M20 285l36-34v34zM462 136h36l-36 34z" fill="#19b795"/>
+        <g font-size="17" fill="#17191a"><text x="40" y="282">A</text><text x="464" y="153">B</text></g>
+      </svg>
       <p class="sending" id="sending">No class yet</p>
       <p class="status" id="status" role="status">Not connected</p>
       <div class="connect" id="connect">
@@ -141,7 +151,6 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
         <button class="gold" id="usb" type="button">USB cable</button>
       </div>
       <button class="plain" id="disconnect" type="button" style="width:100%" hidden>Disconnect</button>
-      <div class="pins" id="pins" aria-hidden="true"></div>
     </section>
 
     <section class="panel code-panel" aria-label="MakeCode code">
@@ -496,8 +505,17 @@ async function copy(text, button) {
 }
 
 /* ---------- Start ---------- */
-$('leds').innerHTML = '<i></i>'.repeat(25);
-$('pins').innerHTML = Array.from({ length: 5 }, () => '<i class="big"></i>').join('<i></i><i></i><i></i>');
+$('leds').innerHTML = [138, 178, 218, 258, 298].map(y => [177, 217, 257, 298, 338]
+  .map(x => `<rect class="led" x="${x - 5}" y="${y - 9}" width="10" height="18" rx="2"/>`).join('')).join('');
+// Edge connector: 5 rings and 20 strips, in the order of the official pinout
+// 3 (0) 4 5 6 7 (1) 8 9 10 11 12 (2) 13 14 15 16 3V (3V) 3V 19 20 GND (GND) GND
+const RINGS = [[40.5, '0'], [143, '1'], [257, '2'], [372, '3V'], [473.5, 'GND']], STRIPS = [1, 4, 5, 5, 4, 1];
+$('edge').innerHTML = STRIPS.map((n, i) => {
+  const from = i ? RINGS[i - 1][0] + 24.5 : 0, to = i < 5 ? RINGS[i][0] - 24.5 : 516, w = (to - from) / n;
+  return Array.from({ length: n }, (_, k) => `<rect x="${from + k * w + 0.9}" y="368" width="${w - 1.8}" height="52" fill="#d9a92c"/>`).join('');
+}).join('') + RINGS.map(([x, name]) => `<path d="M${x - 23.5} 420v-68a23.5 23.5 0 0 1 47 0v68z" fill="#edb93f"/>
+  <circle cx="${x}" cy="352" r="18.5" fill="var(--board)"/><rect x="${x - 18}" y="412" width="36" height="16" rx="7" fill="var(--board)"/>
+  <text x="${x}" y="399" font-size="${name === 'GND' ? 18 : 20}" text-anchor="middle" fill="#17191a">${name}</text>`).join('');
 drawLeds(ICONS[0][1]);
 renderCode();
 
