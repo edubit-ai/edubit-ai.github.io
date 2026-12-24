@@ -81,9 +81,10 @@ input[type=range] { width: 100%; accent-color: var(--board); min-height: 30px; }
 /* Board */
 .board { background: var(--board); color: #eef8f5; border-radius: 26px; padding: 24px; }
 .link-title { display: flex; align-items: center; gap: 10px; }
-.link-title::before { content: ""; width: 16px; height: 16px; flex: none; border-radius: 50%; border: 3px solid #ffc2c8; }
+.link-face { width: 34px; height: 34px; flex: none; fill: #ff4b4b; }
+.link-title span { color: #ff9c9c; }
 .link-title.on span { color: #7df0a8; }
-.link-title.on::before { background: #7df0a8; border-color: #7df0a8; }
+.link-title.on .link-face { fill: #3ddc7f; }
 .link-title .help { flex: none; margin-left: 0; }
 .microbit { display: block; width: 100%; max-width: 440px; margin: 16px auto 18px; font-family: Lexend, system-ui, sans-serif; font-weight: 700; }
 .led { fill: #2b2d2e; }
@@ -143,7 +144,7 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
     </section>
 
     <section class="board" id="boardPanel" aria-label="micro:bit">
-      <h2 class="link-title" id="linkTitle"><span id="linkText" aria-live="polite">micro:bit not connected</span> <button class="help plain" data-tip="connect" type="button" aria-label="Help: connecting the micro:bit">?</button></h2>
+      <h2 class="link-title" id="linkTitle"><svg class="link-face" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17"/><g fill="#111213"><circle cx="11.5" cy="13" r="2.4"/><circle cx="22.5" cy="13" r="2.4"/></g><path id="linkMouth" d="M10 25q7-7 14 0" fill="none" stroke="#111213" stroke-width="2.6" stroke-linecap="round"/></svg><span id="linkText" aria-live="polite">micro:bit not connected</span> <button class="help plain" data-tip="connect" type="button" aria-label="Help: connecting the micro:bit">?</button></h2>
       <!-- Front of a micro:bit V2. 10 units = 1 mm (board is 51.6 x 42 mm) -->
       <svg class="microbit" id="face" viewBox="0 -16 516 436" aria-hidden="true">
         <defs><clipPath id="boardShape"><rect width="516" height="420" rx="30"/></clipPath></defs>
@@ -387,8 +388,14 @@ function setClass(name) {
   const i = codes.indexOf(name);
   $('sending').textContent = name;
   $('now').textContent = i < 0 ? 'Not sure' : model.getClassLabels()[i];
-  drawLeds(i < 0 ? '' : ICONS[i % ICONS.length][1]);
+  drawBoard();
   pump();
+}
+// Not connected: sad face. Connected: the icon of the class, or a happy face while there is none
+const HAPPY = '0000001010000001000101110', SAD = '0000001010000000111010001';
+function drawBoard() {
+  const i = codes.indexOf(want);
+  drawLeds(!link ? SAD : i < 0 ? HAPPY : ICONS[i % ICONS.length][1]);
 }
 function drawLeds(bits) { [...$('leds').children].forEach((el, i) => el.classList.toggle('on', bits[i] === '1')); }
 
@@ -413,6 +420,8 @@ function setStatus(text, bad = false) { $('status').textContent = text; $('statu
 function showLink() {
   $('linkText').textContent = link ? 'micro:bit connected' : 'micro:bit not connected';
   $('linkTitle').classList.toggle('on', !!link);
+  $('linkMouth').setAttribute('d', link ? 'M10 20q7 8 14 0' : 'M10 25q7-7 14 0');
+  drawBoard();
 }
 function useLink(next, text) {
   link = next; sent = null; showLink();
@@ -563,10 +572,10 @@ const TIPS = [
   { id: 'steps', at: 'codeSteps', title: 'Put it on the micro:bit',
     text: 'Follow these steps in MakeCode.' },
   { id: 'connect', at: 'connect', title: 'Connect',
-    text: 'Click USB cable or Bluetooth, then pick your micro:bit.',
+    text: 'Click USB cable or Bluetooth, then pick your micro:bit. Red sad face: not connected. Green happy face: connected.',
     teacher: 'Turn on the EDU:BIT power switch.' },
   { id: 'face', at: 'face', title: 'Try it',
-    text: 'Show an object. The icon here is an example; your micro:bit shows the icon in your code.' },
+    text: 'Show an object. The icon here is an example. Your micro:bit shows the icon in your code.' },
 ];
 let tipAt = 0;
 const isShown = el => el.getClientRects().length > 0;
@@ -645,7 +654,7 @@ $('edge').innerHTML = STRIPS.map((n, i) => {
 }).join('') + RINGS.map(([x, name]) => `<path d="M${x - 23.5} 420v-68a23.5 23.5 0 0 1 47 0v68z" fill="#edb93f"/>
   <circle cx="${x}" cy="352" r="18.5" fill="var(--board)"/><rect x="${x - 18}" y="412" width="36" height="16" rx="7" fill="var(--board)"/>
   <text x="${x}" y="399" font-size="${name === 'GND' ? 18 : 20}" text-anchor="middle" fill="#17191a">${name}</text>`).join('');
-drawLeds(ICONS[0][1]);
+drawBoard();
 renderCode();
 
 function askLink() { showError(''); $('dialog').showModal(); $('url').select(); }
