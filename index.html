@@ -49,7 +49,6 @@ main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); g
 .target { outline: 4px solid var(--gold); outline-offset: 4px; border-radius: 10px; }
 .help { min-height: 30px; width: 30px; padding: 0; border-radius: 50%; font-size: 1rem; font-weight: 700; line-height: 1; vertical-align: 2px; margin-left: 6px; }
 #ledMode { text-align: center; font-size: .95rem; color: #b9d3cc; margin: -8px 0 10px; }
-#ledCopy { display: block; margin: 0 auto 14px; }
 #ledMode.live { color: #8ff0c4; font-weight: 500; }
 
 /* Model */
@@ -96,6 +95,11 @@ input[type=range] { width: 100%; accent-color: var(--board); min-height: 30px; }
 .code-panel ol { padding-left: 1.3em; margin: 14px 0; display: grid; gap: 8px; }
 .code-top { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-bottom: 10px; }
 select { min-height: 44px; border-radius: 10px; border: 1.5px solid var(--soft); background: #fff; padding: 0 12px; }
+#icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 12px; }
+#icons label { display: flex; align-items: center; gap: 10px; font-weight: 500; }
+#icons span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#icons svg { width: 34px; height: 34px; border-radius: 6px; background: #111213; flex: none; }
+#icons select { width: 122px; padding: 0 8px; }
 pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; padding: 18px; overflow: auto; max-height: 420px; font: 14px/1.55 ui-monospace, Consolas, monospace; }
 .note { color: var(--soft); font-size: .95rem; }
 
@@ -164,8 +168,7 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
         <g font-size="17" fill="#17191a"><text x="40" y="282">A</text><text x="464" y="153">B</text></g>
         <circle cx="473.5" cy="300" r="22" fill="#fff"/><text x="473.5" y="307.5" font-size="21" text-anchor="middle" fill="#111213">V2</text>
       </svg>
-      <p id="ledMode">Preview of the icon</p>
-      <button class="gold" id="ledCopy" type="button" hidden>Copy live LED code</button>
+      <p id="ledMode">Icon for this class</p>
       <p class="sending" id="sending">No class yet</p>
       <p class="status" id="status" role="status">Not connected</p>
       <div class="connect" id="connect">
@@ -182,13 +185,16 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
         <p class="note" id="codeNote"></p>
       </div>
       <div>
-        <div class="code-top" id="codeTop">
+        <div id="codeTop">
+        <div id="icons"></div>
+        <div class="code-top">
           <select id="mode" aria-label="Connection type for the code">
             <option value="edubit">EDU:BIT, USB cable</option>
             <option value="ble">micro:bit only, Bluetooth</option>
             <option value="usb">micro:bit only, USB cable</option>
           </select>
           <button class="gold" id="copy" type="button">Copy code</button>
+        </div>
         </div>
         <pre id="code" tabindex="0"></pre>
       </div>
@@ -238,12 +244,52 @@ const MAX_NAME = 18;      // fits the micro:bit V1 Bluetooth buffer
 const NONE = 'none';
 const UART = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
 const UART_CHARS = ['6e400002-b5a3-f393-e0a9-e50e24dcca9e', '6e400003-b5a3-f393-e0a9-e50e24dcca9e'];
-const ICONS = [
-  ['Heart', '0101011111111110111000100'], ['Happy', '0000001010000001000101110'],
-  ['Diamond', '0010001010100010101000100'], ['Square', '1111110001100011000111111'],
-  ['House', '0010001110111110111001010'], ['Target', '0010001110110110111000100'],
-  ['Triangle', '0000000100010101111100000'], ['StickFigure', '0010011111001000101010001'],
-];
+// Every MakeCode icon: 25 digits, rows from the top
+const ICONS = {
+  Heart: '0101011111111110111000100',
+  Happy: '0000001010000001000101110',
+  Diamond: '0010001010100010101000100',
+  Square: '1111110001100011000111111',
+  House: '0010001110111110111001010',
+  Target: '0010001110110110111000100',
+  Triangle: '0000000100010101111100000',
+  StickFigure: '0010011111001000101010001',
+  SmallHeart: '0000001010011100010000000',
+  Sad: '0000001010000000111010001',
+  Confused: '0000001010000000101010101',
+  Angry: '1000101010000001111110101',
+  Asleep: '0000011011000000111000000',
+  Surprised: '0101000000001000101000100',
+  Silly: '1000100000111110001100011',
+  Fabulous: '1111111011000000101001110',
+  Meh: '1101100000000100010001000',
+  Yes: '0000000001000101010001000',
+  No: '1000101010001000101010001',
+  LeftTriangle: '1000011000101001001011111',
+  Chessboard: '0101010101010101010101010',
+  SmallDiamond: '0000000100010100010000000',
+  SmallSquare: '0000001110010100111000000',
+  Scissors: '1100111010001001101011001',
+  TShirt: '1101111111011100111001110',
+  Rollerskate: '0001100011111111111101010',
+  Duck: '0110011100011110111000000',
+  Tortoise: '0000001110111110101000000',
+  Butterfly: '1101111111001001111111011',
+  Ghost: '0111010101111111111110101',
+  Sword: '0010000100001000111000100',
+  Giraffe: '1100001000010000111001010',
+  Skull: '0111010101111110111001110',
+  Umbrella: '0111011111001001010011100',
+  Snake: '1100011011010100111000000',
+  Rabbit: '1010010100111101101011110',
+  Cow: '1000110001111110111000100',
+  QuarterNote: '0010000100001001110011100',
+  EighthNote: '0010000110001011110011100',
+  EigthNote: '0010000110001011110011100',
+  Pitchfork: '1010110101111110010000100',
+};
+const ICON_NAMES = Object.keys(ICONS);
+let icons = ['Heart', 'Happy'];   // chosen icon for each class
 
 let model = null, modelId = '', codes = ['Class 1', 'Class 2'];
 let stream = null, facing = 'user', session = 0;
@@ -307,7 +353,7 @@ async function openModel(text) {
     model = next; modelId = id;
     codes = makeCodes(model.getClassLabels());
     history.replaceState(null, '', '?model=' + encodeURIComponent(id));
-    buildBars(); renderCode();
+    loadIcons(); renderIcons(); buildBars(); renderCode();
     $('setup').hidden = true; $('live').hidden = false;
     if ($('dialog').open) $('dialog').close();
     tipDone(['train', 'start'], 'now');
@@ -387,25 +433,22 @@ function setClass(name) {
   const i = codes.indexOf(name);
   $('sending').textContent = name;
   $('now').textContent = i < 0 ? 'Not sure' : model.getClassLabels()[i];
-  preview = i < 0 ? '' : ICONS[i % ICONS.length][1];
-  if (!link) drawLeds(preview);
+  preview = i < 0 ? '' : ICONS[icons[i]];
+  if (!liveOn) drawLeds(preview);
   pump();
 }
 /* ---------- Live LEDs from the micro:bit ---------- */
-// The micro:bit sends "LED:" and 25 digits (rows from the top) on every change and once a second
-let preview = ICONS[0][1], liveOn = false, liveAt = 0, liveTimer = 0, inbox = '';
-function setLive(on, text) { liveOn = on; $('ledMode').textContent = text; $('ledMode').classList.toggle('live', on); if (!on) drawLeds(link ? '' : preview); if (on || !link) $('ledCopy').hidden = true; }
+// Optional: a program may send "LED:" and 25 digits (rows from the top) at least every 4 seconds; then the page mirrors the real LEDs
+let preview = ICONS.Heart, liveOn = false, liveAt = 0, liveTimer = 0, inbox = '';
+function setLive(on, text) { liveOn = on; $('ledMode').textContent = text; $('ledMode').classList.toggle('live', on); if (!on) drawLeds(preview); }
 function startLive() {
   inbox = ''; liveAt = performance.now();
-  setLive(false, 'Waiting for the LEDs of your micro:bit');
   clearInterval(liveTimer);
   liveTimer = setInterval(() => {
-    if (performance.now() - liveAt < 4000) return;
-    $('ledCopy').hidden = false;
-    setLive(false, 'No live LEDs yet. Add the live LED code to the end of your MakeCode project.');
+    if (liveOn && performance.now() - liveAt > 4000) setLive(false, 'Icon for this class');
   }, 1000);
 }
-function stopLive() { clearInterval(liveTimer); setLive(false, 'Preview of the icon'); }
+function stopLive() { clearInterval(liveTimer); setLive(false, 'Icon for this class'); }
 function receive(text) {
   const lines = (inbox + text).split('\n');
   inbox = lines.pop().slice(-200);
@@ -471,7 +514,6 @@ async function connectBle() {
     }
     if (!rx) throw new DOMException('UART RX missing', 'NotFoundError');
     const me = {
-      ble: true,
       async write(bytes) {
         for (let i = 0; i < bytes.length; i += 20) {
           const part = bytes.slice(i, i + 20);
@@ -527,29 +569,6 @@ async function connectUsb() {
 
 /* ---------- MakeCode code ---------- */
 const led = (color, state) => `        edubitTrafficLightBit.setLed(LedColor.${color}, edubitTrafficLightBit.digitalStatePicker(DigitalIoState.${state}))\n`;
-const ledLoop = (ble, guard) => `basic.forever(function () {
-    leds = ""
-    for (let y = 0; y <= 4; y++) {
-        for (let x = 0; x <= 4; x++) {
-            if (led.point(x, y)) {
-                leds = "" + leds + "1"
-            } else {
-                leds = "" + leds + "0"
-            }
-        }
-    }
-    if (${guard ? 'connected && ' : ''}(leds != lastLeds || input.runningTime() - sentAt > 1000)) {
-        lastLeds = leds
-        sentAt = input.runningTime()
-        ${ble ? 'bluetooth.uartWriteLine' : 'serial.writeLine'}("LED:" + leds)
-    }
-    basic.pause(100)
-})
-`;
-// Only the part that reports the LEDs, to add to a project that already has its own code
-function ledCode(ble) {
-  return `let leds = ""\nlet lastLeds = ""\nlet sentAt = 0\n${ble ? '' : 'serial.redirectToUSB()\n'}${ledLoop(ble, false)}`;
-}
 function makeCode(mode) {
   const ble = mode === 'ble', edubit = mode === 'edubit';
   const ns = ble ? 'bluetooth' : 'serial';
@@ -557,9 +576,9 @@ function makeCode(mode) {
   const event = ble ? 'onUartDataReceived' : 'onDataReceived';
   const lights = i => edubit ? led('All', 'Off') + led(['Red', 'Yellow', 'Green'][i] || 'All', 'On') : '';
   const cases = codes.map((c, i) =>
-    `${i ? ' else if' : '    if'} (className == ${JSON.stringify(c)}) {\n${lights(i)}        basic.showIcon(IconNames.${ICONS[i % ICONS.length][0]})\n    }`).join('');
+    `${i ? ' else if' : '    if'} (className == ${JSON.stringify(c)}) {\n${lights(i)}        basic.showIcon(IconNames.${icons[i]})\n    }`).join('');
   const start = ble
-    ? `bluetooth.onBluetoothConnected(function () {\n    connected = true\n    basic.showIcon(IconNames.Yes)\n})\nbluetooth.onBluetoothDisconnected(function () {\n    connected = false\n    basic.showIcon(IconNames.No)\n})\n`
+    ? `bluetooth.onBluetoothConnected(function () {\n    basic.showIcon(IconNames.Yes)\n})\nbluetooth.onBluetoothDisconnected(function () {\n    basic.showIcon(IconNames.No)\n})\n`
     : '';
   const init = ble ? 'bluetooth.startUartService()' : 'serial.redirectToUSB()';
   return `${start}${ns}.${event}(serial.delimiters(Delimiters.NewLine), function () {
@@ -569,11 +588,30 @@ ${edubit ? led('All', 'Off') : ''}        basic.clearScreen()
     }
 })
 let className = ""
-let leds = ""
-let lastLeds = ""
-let sentAt = 0
-${ble ? 'let connected = false\n' : ''}${init}
-${ledLoop(ble, ble)}`;
+${init}
+`;
+}
+const iconSvg = bits => `<svg viewBox="-1 -1 7 7" aria-hidden="true">${[...bits].map((b, i) => b === '1' ? `<rect x="${i % 5 + .1}" y="${Math.floor(i / 5) + .1}" width=".8" height=".8" fill="#ff4d4d"/>` : '').join('')}</svg>`;
+// Load the icons saved for this model, or give each class a different one
+function loadIcons() {
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem('icons:' + modelId)) || []; } catch {}
+  icons = codes.map((_, i) => ICONS[saved[i]] ? saved[i] : ICON_NAMES[i % 8]);
+}
+function renderIcons() {
+  $('icons').replaceChildren(...codes.map((code, i) => {
+    const row = document.createElement('label');
+    row.innerHTML = `${iconSvg(ICONS[icons[i]])}<span></span><select>${ICON_NAMES.map(n => `<option${n === icons[i] ? ' selected' : ''}>${n}</option>`).join('')}</select>`;
+    row.querySelector('span').textContent = code;
+    row.querySelector('select').onchange = e => {
+      icons[i] = e.target.value;
+      row.querySelector('svg').outerHTML = iconSvg(ICONS[icons[i]]);
+      try { localStorage.setItem('icons:' + modelId, JSON.stringify(icons)); } catch {}
+      renderCode();
+      if (want === code || !model) { preview = ICONS[icons[i]]; if (!liveOn) drawLeds(preview); }
+    };
+    return row;
+  }));
 }
 function renderCode() {
   const mode = $('mode').value;
@@ -590,7 +628,7 @@ function renderCode() {
   ];
   $('codeSteps').innerHTML = steps.map(s => `<li>${s}</li>`).join('');
   $('codeNote').textContent = model
-    ? 'This code already uses the class names from your model. Add motors, servos or sounds to suit your project.'
+    ? 'This code uses your class names and icons. If you change an icon here, copy and download the code again.'
     : 'This is only an example. The class names update after you open a model.';
 }
 
@@ -616,14 +654,14 @@ const TIPS = [
     text: 'Below this level, nothing is detected.',
     teacher: '80% is a good start.' },
   { id: 'copy', at: 'codeTop', title: 'Copy the code',
-    text: 'Choose your board, then click Copy code.' },
+    text: 'Pick your board and icons, then click Copy code.' },
   { id: 'steps', at: 'codeSteps', title: 'Put it on the micro:bit',
     text: 'Follow these steps in MakeCode.' },
   { id: 'connect', at: 'connect', title: 'Connect',
     text: 'Click USB cable or Bluetooth, then pick your micro:bit.',
     teacher: 'Turn on the EDU:BIT power switch.' },
   { id: 'face', at: 'face', title: 'Watch the LEDs',
-    text: 'This board copies the real micro:bit.' },
+    text: 'This board shows the icon you picked for the class.' },
 ];
 let tipAt = 0;
 const isShown = el => el.getClientRects().length > 0;
@@ -702,7 +740,8 @@ $('edge').innerHTML = STRIPS.map((n, i) => {
 }).join('') + RINGS.map(([x, name]) => `<path d="M${x - 23.5} 420v-68a23.5 23.5 0 0 1 47 0v68z" fill="#edb93f"/>
   <circle cx="${x}" cy="352" r="18.5" fill="var(--board)"/><rect x="${x - 18}" y="412" width="36" height="16" rx="7" fill="var(--board)"/>
   <text x="${x}" y="399" font-size="${name === 'GND' ? 18 : 20}" text-anchor="middle" fill="#17191a">${name}</text>`).join('');
-drawLeds(ICONS[0][1]);
+drawLeds(ICONS.Heart);
+renderIcons();
 renderCode();
 
 function askLink() { showError(''); $('dialog').showModal(); $('url').select(); }
@@ -714,7 +753,6 @@ $('threshold').oninput = e => { $('thresholdOut').textContent = e.target.value +
 $('mode').onchange = renderCode;
 $('copy').onclick = e => copy($('code').textContent, e.target);
 $('share').onclick = e => copy(location.href, e.target);
-$('ledCopy').onclick = e => copy(ledCode(link?.ble), e.target);
 $('ble').onclick = connectBle;
 $('usb').onclick = connectUsb;
 $('disconnect').onclick = async () => { dropLink('Disconnected', false); };
