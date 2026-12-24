@@ -49,6 +49,7 @@ main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); g
 .target { outline: 4px solid var(--gold); outline-offset: 4px; border-radius: 10px; }
 .help { min-height: 30px; width: 30px; padding: 0; border-radius: 50%; font-size: 1rem; font-weight: 700; line-height: 1; vertical-align: 2px; margin-left: 6px; }
 #ledMode { text-align: center; font-size: .95rem; color: #b9d3cc; margin: -8px 0 10px; }
+#ledCopy { display: block; margin: 0 auto 14px; }
 #ledMode.live { color: #8ff0c4; font-weight: 500; }
 
 /* Model */
@@ -164,6 +165,7 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
         <circle cx="473.5" cy="300" r="22" fill="#fff"/><text x="473.5" y="307.5" font-size="21" text-anchor="middle" fill="#111213">V2</text>
       </svg>
       <p id="ledMode">Preview of the icon</p>
+      <button class="gold" id="ledCopy" type="button" hidden>Copy live LED code</button>
       <p class="sending" id="sending">No class yet</p>
       <p class="status" id="status" role="status">Not connected</p>
       <div class="connect" id="connect">
@@ -386,19 +388,21 @@ function setClass(name) {
   $('sending').textContent = name;
   $('now').textContent = i < 0 ? 'Not sure' : model.getClassLabels()[i];
   preview = i < 0 ? '' : ICONS[i % ICONS.length][1];
-  if (!liveOn) drawLeds(preview);
+  if (!link) drawLeds(preview);
   pump();
 }
 /* ---------- Live LEDs from the micro:bit ---------- */
 // The micro:bit sends "LED:" and 25 digits (rows from the top) on every change and once a second
 let preview = ICONS[0][1], liveOn = false, liveAt = 0, liveTimer = 0, inbox = '';
-function setLive(on, text) { liveOn = on; $('ledMode').textContent = text; $('ledMode').classList.toggle('live', on); if (!on) drawLeds(preview); }
+function setLive(on, text) { liveOn = on; $('ledMode').textContent = text; $('ledMode').classList.toggle('live', on); if (!on) drawLeds(link ? '' : preview); if (on || !link) $('ledCopy').hidden = true; }
 function startLive() {
   inbox = ''; liveAt = performance.now();
   setLive(false, 'Waiting for the LEDs of your micro:bit');
   clearInterval(liveTimer);
   liveTimer = setInterval(() => {
-    if (performance.now() - liveAt > 4000) setLive(false, 'Preview only. Download the latest code to see the real LEDs.');
+    if (performance.now() - liveAt < 4000) return;
+    $('ledCopy').hidden = false;
+    setLive(false, 'No live LEDs yet. Add the live LED code to the end of your MakeCode project.');
   }, 1000);
 }
 function stopLive() { clearInterval(liveTimer); setLive(false, 'Preview of the icon'); }
@@ -467,6 +471,7 @@ async function connectBle() {
     }
     if (!rx) throw new DOMException('UART RX missing', 'NotFoundError');
     const me = {
+      ble: true,
       async write(bytes) {
         for (let i = 0; i < bytes.length; i += 20) {
           const part = bytes.slice(i, i + 20);
@@ -522,6 +527,29 @@ async function connectUsb() {
 
 /* ---------- MakeCode code ---------- */
 const led = (color, state) => `        edubitTrafficLightBit.setLed(LedColor.${color}, edubitTrafficLightBit.digitalStatePicker(DigitalIoState.${state}))\n`;
+const ledLoop = (ble, guard) => `basic.forever(function () {
+    leds = ""
+    for (let y = 0; y <= 4; y++) {
+        for (let x = 0; x <= 4; x++) {
+            if (led.point(x, y)) {
+                leds = "" + leds + "1"
+            } else {
+                leds = "" + leds + "0"
+            }
+        }
+    }
+    if (${guard ? 'connected && ' : ''}(leds != lastLeds || input.runningTime() - sentAt > 1000)) {
+        lastLeds = leds
+        sentAt = input.runningTime()
+        ${ble ? 'bluetooth.uartWriteLine' : 'serial.writeLine'}("LED:" + leds)
+    }
+    basic.pause(100)
+})
+`;
+// Only the part that reports the LEDs, to add to a project that already has its own code
+function ledCode(ble) {
+  return `let leds = ""\nlet lastLeds = ""\nlet sentAt = 0\n${ble ? '' : 'serial.redirectToUSB()\n'}${ledLoop(ble, false)}`;
+}
 function makeCode(mode) {
   const ble = mode === 'ble', edubit = mode === 'edubit';
   const ns = ble ? 'bluetooth' : 'serial';
@@ -545,25 +573,7 @@ let leds = ""
 let lastLeds = ""
 let sentAt = 0
 ${ble ? 'let connected = false\n' : ''}${init}
-basic.forever(function () {
-    leds = ""
-    for (let y = 0; y <= 4; y++) {
-        for (let x = 0; x <= 4; x++) {
-            if (led.point(x, y)) {
-                leds = "" + leds + "1"
-            } else {
-                leds = "" + leds + "0"
-            }
-        }
-    }
-    if (${ble ? 'connected && ' : ''}(leds != lastLeds || input.runningTime() - sentAt > 1000)) {
-        lastLeds = leds
-        sentAt = input.runningTime()
-        ${ble ? 'bluetooth.uartWriteLine' : 'serial.writeLine'}("LED:" + leds)
-    }
-    basic.pause(100)
-})
-`;
+${ledLoop(ble, ble)}`;
 }
 function renderCode() {
   const mode = $('mode').value;
@@ -704,6 +714,7 @@ $('threshold').oninput = e => { $('thresholdOut').textContent = e.target.value +
 $('mode').onchange = renderCode;
 $('copy').onclick = e => copy($('code').textContent, e.target);
 $('share').onclick = e => copy(location.href, e.target);
+$('ledCopy').onclick = e => copy(ledCode(link?.ble), e.target);
 $('ble').onclick = connectBle;
 $('usb').onclick = connectUsb;
 $('disconnect').onclick = async () => { dropLink('Disconnected', false); };
