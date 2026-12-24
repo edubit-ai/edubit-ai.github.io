@@ -37,18 +37,17 @@ header p { color: var(--soft); }
 main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .panel { background: var(--paper); border-radius: 18px; padding: 24px; min-width: 0; }
 
-/* Guide */
-#guide { position: sticky; top: 10px; z-index: 5; margin-bottom: 20px; padding: 18px 24px; background: var(--paper); border: 2px solid var(--gold); border-radius: 18px; box-shadow: 0 8px 24px rgb(15 39 36 / .16); }
-.guide-row { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; }
-.guide-count { color: var(--soft); font-weight: 500; }
-#guide h2 { margin: 2px 0 6px; }
-#guide ol { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
-#guideClose { min-height: 36px; padding: 4px 12px; }
-.guide-buttons { display: flex; gap: 10px; }
-.guide-bar { flex: 1; display: flex; gap: 6px; max-width: 320px; }
-.guide-bar i { flex: 1; height: 8px; border-radius: 4px; background: var(--line); }
-.guide-bar i.done { background: var(--board); }
-.target { outline: 4px solid var(--gold); outline-offset: 4px; }
+/* Guide pop-ups */
+#tip { position: absolute; z-index: 5; width: min(290px, calc(100vw - 24px)); padding: 16px 18px; background: #fff; border: 2px solid var(--gold); border-radius: 14px; box-shadow: 0 10px 30px rgb(15 39 36 / .28); }
+#tip::before { content: ""; position: absolute; width: 14px; height: 14px; background: #fff; border: solid var(--gold); border-width: 2px 0 0 2px; rotate: var(--turn); left: var(--ax); top: var(--ay); }
+.tip-top { display: flex; justify-content: space-between; align-items: center; color: var(--soft); font-size: .9rem; }
+#tip h2 { margin: 2px 0 6px; font-size: 1.15rem; }
+#tip p + p { margin-top: 8px; }
+#tipTeacher { padding: 8px 12px; border-radius: 8px; background: var(--page); font-size: .95rem; }
+#tipClose { min-height: 32px; padding: 2px 10px; }
+.tip-buttons { display: flex; justify-content: space-between; margin-top: 14px; }
+.target { outline: 4px solid var(--gold); outline-offset: 4px; border-radius: 10px; }
+.help { min-height: 30px; width: 30px; padding: 0; border-radius: 50%; font-size: 1rem; font-weight: 700; line-height: 1; vertical-align: 2px; margin-left: 6px; }
 
 /* Model */
 #setup { width: 100%; min-height: 390px; display: grid; place-content: center; gap: 8px; padding: 24px; background: transparent; border: 3px dashed var(--line); border-radius: 12px; color: var(--soft); font-weight: 400; }
@@ -83,8 +82,9 @@ input[type=range] { width: 100%; accent-color: var(--board); min-height: 30px; }
 .board { background: var(--board); color: #eef8f5; border-radius: 26px; padding: 24px; }
 .link-title { display: flex; align-items: center; gap: 10px; }
 .link-title::before { content: ""; width: 16px; height: 16px; flex: none; border-radius: 50%; border: 3px solid #ffc2c8; }
-.link-title.on { color: #7df0a8; }
+.link-title.on span { color: #7df0a8; }
 .link-title.on::before { background: #7df0a8; border-color: #7df0a8; }
+.link-title .help { flex: none; margin-left: 0; }
 .microbit { display: block; width: 100%; max-width: 440px; margin: 16px auto 18px; font-family: Lexend, system-ui, sans-serif; font-weight: 700; }
 .led { fill: #2b2d2e; }
 .led.on { fill: #ff3b3b; filter: drop-shadow(0 0 5px #ff2020) drop-shadow(0 0 9px #ff2020); }
@@ -105,7 +105,6 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
   main, .code-panel { grid-template-columns: minmax(0, 1fr); }
   .wrap { padding: 16px 12px 40px; }
   .panel { padding: 18px; }
-  #guide { padding: 14px 16px; font-size: .95rem; }
   .target { outline-offset: 0; }
 }
 </style>
@@ -115,26 +114,9 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
   <header>
     <h1>Teachable Machine to micro:bit</h1>
     <p>The camera recognizes, the micro:bit reacts.</p>
-    <button class="plain" id="guideOpen" type="button" hidden>Show guide</button>
+    <button class="plain" id="guideOpen" type="button">Guide</button>
   </header>
 
-  <section id="guide" aria-label="Step by step guide">
-    <div class="guide-row">
-      <span class="guide-count" id="guideCount"></span>
-      <button class="plain" id="guideClose" type="button">Hide guide</button>
-    </div>
-    <div aria-live="polite">
-      <h2 id="guideTitle"></h2>
-      <ol id="guideText"></ol>
-    </div>
-    <div class="guide-row" style="margin-top:14px">
-      <div class="guide-bar" id="guideBar" aria-hidden="true"></div>
-      <div class="guide-buttons">
-        <button class="plain" id="guideBack" type="button">Back</button>
-        <button class="gold" id="guideNext" type="button">Next</button>
-      </div>
-    </div>
-  </section>
 
   <main>
     <section class="panel" id="modelPanel" aria-label="Model">
@@ -147,8 +129,8 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
         <div class="camera"><canvas id="view" width="448" height="448" role="img" aria-label="Camera view"></canvas></div>
         <p id="now">Not sure</p>
         <div id="bars"></div>
-        <div class="slider">
-          <label for="threshold">Minimum confidence <output id="thresholdOut">80%</output></label>
+        <div class="slider" id="slider">
+          <label for="threshold"><span>Minimum confidence <button class="help plain" data-tip="threshold" type="button" aria-label="Help: minimum confidence">?</button></span> <output id="thresholdOut">80%</output></label>
           <input id="threshold" type="range" min="50" max="99" value="80">
           <small>If no class reaches this level, the word "none" is sent.</small>
         </div>
@@ -161,9 +143,9 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
     </section>
 
     <section class="board" id="boardPanel" aria-label="micro:bit">
-      <h2 class="link-title" id="linkTitle" aria-live="polite">micro:bit not connected</h2>
+      <h2 class="link-title" id="linkTitle"><span id="linkText" aria-live="polite">micro:bit not connected</span> <button class="help plain" data-tip="connect" type="button" aria-label="Help: connecting the micro:bit">?</button></h2>
       <!-- Front of a micro:bit V2. 10 units = 1 mm (board is 51.6 x 42 mm) -->
-      <svg class="microbit" viewBox="0 -16 516 436" aria-hidden="true">
+      <svg class="microbit" id="face" viewBox="0 -16 516 436" aria-hidden="true">
         <defs><clipPath id="boardShape"><rect width="516" height="420" rx="30"/></clipPath></defs>
         <path d="M211-14h94v18h-94z" fill="#aeb4b6"/><path d="M233-9h50v7h-50z" fill="#7f8689"/>
         <g clip-path="url(#boardShape)">
@@ -195,12 +177,12 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
 
     <section class="panel code-panel" id="codePanel" aria-label="MakeCode code">
       <div>
-        <h2>Code for your micro:bit</h2>
+        <h2>Code for your micro:bit <button class="help plain" data-tip="copy" type="button" aria-label="Help: micro:bit code">?</button></h2>
         <ol id="codeSteps"></ol>
         <p class="note" id="codeNote"></p>
       </div>
       <div>
-        <div class="code-top">
+        <div class="code-top" id="codeTop">
           <select id="mode" aria-label="Connection type for the code">
             <option value="edubit">EDU:BIT, USB cable</option>
             <option value="ble">micro:bit only, Bluetooth</option>
@@ -212,6 +194,19 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
       </div>
     </section>
   </main>
+</div>
+
+<div id="tip" role="dialog" aria-labelledby="tipTitle" hidden>
+  <div class="tip-top"><span id="tipCount"></span><button class="plain" id="tipClose" type="button">Close</button></div>
+  <div aria-live="polite">
+    <h2 id="tipTitle"></h2>
+    <p id="tipText"></p>
+    <p id="tipTeacher"></p>
+  </div>
+  <div class="tip-buttons">
+    <button class="plain" id="tipBack" type="button">Back</button>
+    <button class="gold" id="tipNext" type="button">Next</button>
+  </div>
 </div>
 
 <dialog id="dialog" aria-labelledby="dialogTitle">
@@ -315,6 +310,7 @@ async function openModel(text) {
     buildBars(); renderCode();
     $('setup').hidden = true; $('live').hidden = false;
     if ($('dialog').open) $('dialog').close();
+    tipDone(['train', 'start'], 'now');
     setClass(NONE);
     run(++session);
   } catch (e) {
@@ -415,13 +411,14 @@ async function pump() {
 
 function setStatus(text, bad = false) { $('status').textContent = text; $('status').classList.toggle('bad', bad); }
 function showLink() {
-  $('linkTitle').textContent = link ? 'micro:bit connected' : 'micro:bit not connected';
+  $('linkText').textContent = link ? 'micro:bit connected' : 'micro:bit not connected';
   $('linkTitle').classList.toggle('on', !!link);
 }
 function useLink(next, text) {
   link = next; sent = null; showLink();
   $('connect').hidden = true; $('disconnect').hidden = false;
   setStatus(text); pump();
+  tipDone(['connect'], 'face');
 }
 function dropLink(text, bad = true) {
   const old = link; link = null; sent = null; showLink();
@@ -548,63 +545,93 @@ async function copy(text, button) {
   setTimeout(() => { button.textContent = label; button.disabled = false; }, 1500);
 }
 
-/* ---------- Guide ---------- */
-const extLink = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
-const GUIDE = [
-  { title: 'Train your model', lines: [
-    `Open ${extLink('https://teachablemachine.withgoogle.com/train', 'Teachable Machine')} and choose Image Project.`,
-    'Make one class for each object. Add one more class for the empty background.',
-    'Record many pictures for each class, then click Train Model.'] },
-  { title: 'Copy your model link', lines: [
-    'In Teachable Machine, click Export Model.',
-    'Choose Tensorflow.js, then click Upload my model.',
-    'Wait for the upload to finish, then copy the link.'] },
-  { title: 'Open your model here', target: '#modelPanel', lines: [
-    'Click Start, paste your link and click OK.',
-    'Click Allow when the browser asks for the camera.'] },
-  { title: 'Test the camera', target: '#modelPanel', lines: [
-    'Show each object to the camera. Its class name appears below the picture.',
-    'If it is often wrong, add more pictures in Teachable Machine and upload the model again.'] },
-  { title: 'Put the code on your micro:bit', target: '#codePanel', lines: [
-    'Choose your board in the list, then click Copy code.',
-    'Follow the steps beside the code to download it with MakeCode.'] },
-  { title: 'Connect the micro:bit', target: '#boardPanel', lines: [
-    'Close the MakeCode tab. If you use EDU:BIT, turn on its power switch.',
-    'Click USB cable or Bluetooth, the same as the code you chose.',
-    'Select your micro:bit in the pop-up and connect.'] },
-  { title: 'Try it', target: '#boardPanel', lines: [
-    'Show an object to the camera. The micro:bit shows the icon for that class.',
-    'On EDU:BIT, class 1 lights red, class 2 yellow and class 3 green.'] },
+/* ---------- Guide pop-ups ---------- */
+const TIPS = [
+  { id: 'train', at: 'setup', title: 'Train a model',
+    text: 'Make one in <a href="https://teachablemachine.withgoogle.com/train" target="_blank" rel="noopener">Teachable Machine</a> (Image Project).',
+    teacher: 'Add a class for the empty background.' },
+  { id: 'start', at: 'setup', title: 'Open your model',
+    text: 'Click Start and paste your model link.' },
+  { id: 'now', at: 'now', live: true, title: 'Show an object',
+    text: 'Its class name appears here.',
+    teacher: 'Wrong name? Add more pictures to the model.' },
+  { id: 'threshold', at: 'slider', live: true, title: 'How sure must the AI be?',
+    text: 'Below this level, nothing is detected.',
+    teacher: '80% is a good start.' },
+  { id: 'copy', at: 'codeTop', title: 'Copy the code',
+    text: 'Choose your board, then click Copy code.' },
+  { id: 'steps', at: 'codeSteps', title: 'Put it on the micro:bit',
+    text: 'Follow these steps in MakeCode.' },
+  { id: 'connect', at: 'connect', title: 'Connect',
+    text: 'Click USB cable or Bluetooth, then pick your micro:bit.',
+    teacher: 'Turn on the EDU:BIT power switch.' },
+  { id: 'face', at: 'face', title: 'Try it',
+    text: 'Show an object. The icon here is an example; your micro:bit shows the icon in your code.' },
 ];
-let guideStep = 0;
-function showStep(n, scroll) {
-  guideStep = Math.max(0, Math.min(GUIDE.length - 1, n));
-  const step = GUIDE[guideStep], last = guideStep === GUIDE.length - 1;
-  $('guide').hidden = false; $('guideOpen').hidden = true;
-  $('guideCount').textContent = `Step ${guideStep + 1} of ${GUIDE.length}`;
-  $('guideTitle').textContent = step.title;
-  $('guideText').innerHTML = step.lines.map(l => `<li>${l}</li>`).join('');
-  $('guideBack').disabled = guideStep === 0;
-  $('guideNext').textContent = last ? 'Finish' : 'Next';
-  [...$('guideBar').children].forEach((el, i) => el.classList.toggle('done', i <= guideStep));
-  document.querySelectorAll('.target').forEach(el => el.classList.remove('target'));
-  const target = step.target && document.querySelector(step.target);
-  target?.classList.add('target');
-  try { sessionStorage.setItem('guideStep', guideStep); } catch {}
+let tipAt = 0;
+const isShown = el => el.getClientRects().length > 0;
+function showTip(id) {
+  tipAt = Math.max(0, TIPS.findIndex(t => t.id === id));
+  const tip = TIPS[tipAt], waiting = tip.live && !isShown($(tip.at));
+  $('tip').hidden = false;
+  $('tipCount').textContent = `${tipAt + 1} of ${TIPS.length}`;
+  $('tipTitle').textContent = tip.title;
+  $('tipText').innerHTML = waiting ? 'Open a model first to see this.' : tip.text;
+  $('tipTeacher').hidden = !tip.teacher;
+  $('tipTeacher').innerHTML = '<b>Teacher:</b> ' + tip.teacher;
+  $('tipBack').disabled = tipAt === 0;
+  $('tipNext').textContent = tipAt === TIPS.length - 1 ? 'Finish' : 'Next';
+  placeTip(true);
+}
+function tipTarget() {
+  const el = $(TIPS[tipAt].at);
+  if (isShown(el)) return el;
+  return [$('disconnect'), $('setup'), $('now')].find(e => isShown(e) && (e.id !== 'disconnect' || TIPS[tipAt].at === 'connect'));
+}
+function placeTip(scroll) {
+  if ($('tip').hidden) return;
+  const el = tipTarget(), box = $('tip'), gap = 18;
+  document.querySelectorAll('.target').forEach(e => e.classList.remove('target'));
+  el.classList.add('target');
+  const t = el.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight, vw = document.documentElement.clientWidth;
+  const side = t.right + gap + w <= vw - 8 ? 'right' : t.left - gap - w >= 8 ? 'left'
+    : t.top + scrollY - gap - h >= 8 && TIPS[tipAt].at !== 'setup' ? 'top' : 'bottom';
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
+  let x, y;
+  if (side === 'right' || side === 'left') {
+    x = side === 'right' ? t.right + gap : t.left - gap - w;
+    y = Math.max(8 - scrollY, t.top + Math.min(t.height / 2, 120) - h / 2);
+    box.style.setProperty('--ax', side === 'right' ? '-9px' : w - 9 + 'px');
+    box.style.setProperty('--ay', clamp(t.top + Math.min(t.height / 2, 120) - y - 9, 14, h - 30) + 'px');
+  } else {
+    x = clamp(t.left + t.width / 2 - w / 2, 12, vw - w - 12);
+    y = side === 'bottom' ? t.bottom + gap : t.top - gap - h;
+    box.style.setProperty('--ax', clamp(t.left + t.width / 2 - x - 9, 14, w - 30) + 'px');
+    box.style.setProperty('--ay', side === 'bottom' ? '-9px' : h - 9 + 'px');
+  }
+  box.style.setProperty('--turn', { right: '-45deg', left: '135deg', bottom: '45deg', top: '225deg' }[side]);
+  box.style.left = x + scrollX + 'px'; box.style.top = y + scrollY + 'px';
   if (scroll) {
-    const top = target ? target.getBoundingClientRect().top + scrollY - $('guide').offsetHeight - 28 : 0;
-    scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const top = Math.min(y, t.top), bottom = Math.max(y + h, Math.min(t.bottom, top + innerHeight - 32));
+    if (top < 12 || bottom > innerHeight - 12)
+      scrollTo({ top: scrollY + (y + h > top + innerHeight - 24 ? y + h - innerHeight + 16 : top - 16), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 }
-function hideGuide() {
-  $('guide').hidden = true; $('guideOpen').hidden = false;
-  document.querySelectorAll('.target').forEach(el => el.classList.remove('target'));
+function closeTip() {
+  $('tip').hidden = true;
+  document.querySelectorAll('.target').forEach(e => e.classList.remove('target'));
+  try { sessionStorage.setItem('guideClosed', '1'); } catch {}
 }
-$('guideBar').innerHTML = '<i></i>'.repeat(GUIDE.length);
-$('guideBack').onclick = () => showStep(guideStep - 1, true);
-$('guideNext').onclick = () => { if (guideStep === GUIDE.length - 1) { hideGuide(); guideStep = 0; } else showStep(guideStep + 1, true); };
-$('guideClose').onclick = hideGuide;
-$('guideOpen').onclick = () => showStep(guideStep, true);
+// Move on by itself when the step on screen has been done
+function tipDone(ids, next) { if (!$('tip').hidden && ids.includes(TIPS[tipAt].id)) showTip(next); }
+$('tipBack').onclick = () => showTip(TIPS[Math.max(0, tipAt - 1)].id);
+$('tipNext').onclick = () => tipAt === TIPS.length - 1 ? closeTip() : showTip(TIPS[tipAt + 1].id);
+$('tipClose').onclick = closeTip;
+$('guideOpen').onclick = () => showTip($('live').hidden ? 'train' : 'now');
+document.querySelectorAll('[data-tip]').forEach(b => { b.onclick = e => { e.preventDefault(); showTip(b.dataset.tip); }; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('tip').hidden && !$('dialog').open) closeTip(); });
+new ResizeObserver(() => placeTip(false)).observe(document.body);
+addEventListener('resize', () => placeTip(false));
 
 /* ---------- Start ---------- */
 $('leds').innerHTML = [138, 178, 218, 258, 298].map(y => [177, 217, 257, 298, 338]
@@ -651,9 +678,9 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) setClass(NONE); else keepAwake();
 });
 
-let savedStep = 0;
-try { savedStep = +sessionStorage.getItem('guideStep') || 0; } catch {}
-showStep(savedStep);
+let guideClosed = null;
+try { guideClosed = sessionStorage.getItem('guideClosed'); } catch {}
+if (!guideClosed) showTip(new URLSearchParams(location.search).get('model') ? 'start' : 'train');
 
 const preset = new URLSearchParams(location.search).get('model');
 if (preset) { $('url').value = preset; openModel(preset); }
