@@ -68,6 +68,7 @@ input[type=range] { width: 100%; accent-color: var(--board); min-height: 30px; }
 
 /* Board */
 .board { background: var(--board); color: #eef8f5; border-radius: 26px; padding: 24px; }
+.v2 { display: inline-block; margin-left: 4px; padding: 3px 10px; border-radius: 8px; background: var(--gold); color: var(--ink); font-size: 1rem; font-weight: 700; vertical-align: 2px; }
 .microbit { display: block; width: 100%; max-width: 440px; margin: 16px auto 18px; font-family: Lexend, system-ui, sans-serif; font-weight: 700; }
 .led { fill: #cfc8c8; }
 .led.on { fill: #ff3b3b; filter: drop-shadow(0 0 5px #ff2020) drop-shadow(0 0 9px #ff2020); }
@@ -123,7 +124,7 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
     </section>
 
     <section class="board" aria-label="micro:bit">
-      <h2>micro:bit</h2>
+      <h2>micro:bit <span class="v2">V2</span></h2>
       <!-- Front of a micro:bit V2. 10 units = 1 mm (board is 51.6 x 42 mm) -->
       <svg class="microbit" viewBox="0 -16 516 436" aria-hidden="true">
         <defs><clipPath id="boardShape"><rect width="516" height="420" rx="30"/></clipPath></defs>
