@@ -195,7 +195,7 @@ footer { margin-top: 28px; color: var(--soft); font-size: .9rem; display: grid; 
       <svg class="kit" id="face" viewBox="0 0 1500 1186" role="img" aria-label="EDU:BIT kit">
         <image href="assets/edubit-board.webp" width="1500" height="1186"/>
         <g id="leds"></g>
-        <g id="power"><circle class="pow" cx="375" cy="73" r="13" style="--c:#2bf07c"/><circle class="pow" cx="97" cy="490" r="9"/><circle class="pow" cx="67" cy="497" r="9"/><circle class="pow" cx="127" cy="497" r="9"/><circle class="pow" cx="56" cy="522" r="9"/><circle class="pow" cx="139" cy="522" r="9"/><circle class="pow" cx="60" cy="553" r="9"/><circle class="pow" cx="135" cy="553" r="9"/><circle class="pow" cx="314.5" cy="490" r="9"/><circle class="pow" cx="284.5" cy="497" r="9"/><circle class="pow" cx="344.5" cy="497" r="9"/><circle class="pow" cx="273.5" cy="522" r="9"/><circle class="pow" cx="356.5" cy="522" r="9"/><circle class="pow" cx="277.5" cy="553" r="9"/><circle class="pow" cx="352.5" cy="553" r="9"/><circle class="pow" cx="532" cy="490" r="9"/><circle class="pow" cx="502" cy="497" r="9"/><circle class="pow" cx="562" cy="497" r="9"/><circle class="pow" cx="491" cy="522" r="9"/><circle class="pow" cx="574" cy="522" r="9"/><circle class="pow" cx="495" cy="553" r="9"/><circle class="pow" cx="570" cy="553" r="9"/><circle class="pow" cx="717" cy="559" r="17" style="--c:#1f7bff"/><circle class="pow" cx="780" cy="559" r="17" style="--c:#1f7bff"/><circle class="pow" cx="967" cy="559" r="17" style="--c:#1f7bff"/><circle class="pow" cx="1124" cy="559" r="17" style="--c:#1f7bff"/><circle class="pow" cx="1185" cy="559" r="17" style="--c:#1f7bff"/><circle class="pow" cx="1246" cy="559" r="17" style="--c:#1f7bff"/><circle class="pow" cx="1370" cy="559" r="17" style="--c:#1f7bff"/><circle class="pow" cx="1433" cy="559" r="17" style="--c:#1f7bff"/><circle class="pow rgb" cx="968" cy="871" r="20" style="--c:#19e86a"/><circle class="pow rgb" cx="968" cy="945" r="20" style="--c:#19e86a"/><circle class="pow rgb" cx="968" cy="1017" r="20" style="--c:#19e86a"/><circle class="pow rgb" cx="968" cy="1089" r="20" style="--c:#19e86a"/></g>
+        <g id="power"><circle class="pow" cx="375" cy="73" r="13" style="--c:#2bf07c"/><circle class="pow rgb" cx="968" cy="871" r="20" style="--c:#19e86a"/><circle class="pow rgb" cx="968" cy="945" r="20" style="--c:#19e86a"/><circle class="pow rgb" cx="968" cy="1017" r="20" style="--c:#19e86a"/><circle class="pow rgb" cx="968" cy="1089" r="20" style="--c:#19e86a"/></g>
         <g id="lamps"><circle class="lamp" cx="1186" cy="866" r="51" style="--c:#ff2d2d"/><circle class="lamp" cx="1186" cy="971" r="51" style="--c:#ffd21f"/><circle class="lamp" cx="1186" cy="1077" r="51" style="--c:#22e06b"/></g>
       </svg>
       <p class="sending" id="sending">No class yet</p>
@@ -757,7 +757,7 @@ new ResizeObserver(() => placeTip(false)).observe(document.body);
 addEventListener('resize', () => placeTip(false));
 
 /* ---------- Start ---------- */
-document.querySelectorAll('.pow').forEach((el, i) => el.style.setProperty('--i', el.classList.contains('rgb') ? (i - 30) * 7 : i));
+document.querySelectorAll('.pow').forEach((el, i) => el.style.setProperty('--i', el.classList.contains('rgb') ? (i - 1) * 7 : i));
 $('leds').innerHTML = [142, 180, 218, 256, 294].map(y => [891, 929, 967, 1005, 1043]
   .map(x => `<rect class="led" x="${x - 6}" y="${y - 12}" width="12" height="24" rx="3"/>`).join('')).join('');
 drawBoard();
