@@ -94,6 +94,18 @@ input[type=range] { width: 100%; accent-color: var(--board); min-height: 30px; }
 .powered .pow { opacity: 1; filter: drop-shadow(0 0 8px var(--c)); transition: opacity .3s; }
 .powered .rgb { filter: drop-shadow(0 0 14px var(--c)) drop-shadow(0 0 26px var(--c)); }
 .powered .lamp { fill: color-mix(in srgb, var(--c) 60%, transparent); filter: drop-shadow(0 0 12px var(--c)); }
+/* Just connected: about 3 seconds of all colors, then each light keeps its own color */
+@media (prefers-reduced-motion: no-preference) {
+  .powered .pow + .pow { animation: rainbow 2.7s calc(var(--i) * 25ms) both; }
+  .powered .lamp { animation: chase 1.05s 3; }
+  .powered .lamp:nth-child(2) { animation-delay: -.7s; }
+  .powered .lamp:nth-child(3) { animation-delay: -.35s; }
+}
+@keyframes rainbow {
+  0%, 14% { --c: #ff2d2d; } 15%, 29% { --c: #ff9a1f; } 30%, 44% { --c: #ffe31f; }
+  45%, 59% { --c: #1fd8ff; } 60%, 74% { --c: #3b5bff; } 75%, 99% { --c: #d83bff; }
+}
+@keyframes chase { 34%, 99% { fill: rgb(20 10 10 / .45); stroke: none; filter: none; } 0%, 33% { fill: var(--c); } }
 .powered .lamp.on { fill: color-mix(in srgb, var(--c) 45%, transparent); stroke: #fff; stroke-width: 8; filter: drop-shadow(0 0 20px var(--c)) drop-shadow(0 0 40px var(--c)); }
 .sending { text-align: center; font-size: 1.5rem; font-weight: 700; min-height: 2.3rem; overflow-wrap: anywhere; }
 .status { text-align: center; color: #b9d3cc; margin-bottom: 18px; }
@@ -748,6 +760,7 @@ new ResizeObserver(() => placeTip(false)).observe(document.body);
 addEventListener('resize', () => placeTip(false));
 
 /* ---------- Start ---------- */
+document.querySelectorAll('.pow').forEach((el, i) => el.style.setProperty('--i', el.classList.contains('rgb') ? (i - 30) * 7 : i));
 $('leds').innerHTML = [142, 180, 218, 256, 294].map(y => [891, 929, 967, 1005, 1043]
   .map(x => `<rect class="led" x="${x - 6}" y="${y - 12}" width="12" height="24" rx="3"/>`).join('')).join('');
 drawBoard();
