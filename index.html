@@ -118,18 +118,25 @@ a.gold:hover { background: #f7cb60; }
 .line { box-shadow: inset 0 0 0 1.5px currentColor; }
 .line:hover { background: var(--page); }
 .big { min-height: 54px; padding: 12px 26px; font-size: 1.15rem; font-weight: 700; margin: 14px 0; }
-.code-panel h3 { margin: 20px 0 10px; font-size: 1.05rem; }
-.demo { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
-.demo li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 10px; }
+.code-panel h3 { margin: 0 0 12px; font-size: 1.05rem; }
+.test-top { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding-bottom: 22px; border-bottom: 1.5px solid var(--line); }
+.test-top > div { flex: 1 1 340px; }
+.test-top .btn { margin: 0; }
+.test-col { display: flex; flex-direction: column; }
+.code-panel .test-col > :is(ol, ul) { flex: 1; margin: 0; padding: 0; grid-auto-rows: 1fr; }
+.steps-list { list-style: none; counter-reset: n; margin: 0; padding: 0; display: grid; gap: 8px; }
+.steps-list li { counter-increment: n; display: flex; align-items: center; gap: 14px; margin: 0; padding: 8px 14px; border-radius: 10px; background: #edf4f1; }
+.steps-list li::before { content: counter(n); flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--board); color: #fff; font-weight: 700; }
+.demo { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.demo li { margin: 0; display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 10px; }
 .demo svg { width: 38px; height: 38px; flex: none; border-radius: 6px; background: #16191b; }
 .demo rect { fill: #3a4143; }
 .demo rect.on { fill: #ff4b3b; }
 .demo i { width: 18px; height: 18px; flex: none; border-radius: 50%; background: var(--c); }
 .demo b { overflow-wrap: anywhere; }
 .wide, .code-panel { grid-column: 1 / -1; }
-.code-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; }
+.code-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 28px; }
 .panel ol { padding-left: 1.3em; margin: 0; display: grid; gap: 8px; align-content: start; }
-#codeSteps { margin-bottom: 16px; }
 details .btn { margin: 10px 0; }
 #changeTop { width: fit-content; max-width: 100%; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
@@ -200,23 +207,27 @@ footer { margin-top: 28px; color: var(--soft); font-size: .9rem; display: grid; 
     </section>
 
     <section class="panel code-panel" id="codePanel" aria-label="Test the camera with EDU:BIT">
-      <div>
-        <h2>Test the camera with EDU:BIT <button class="help plain" data-tip="open" type="button" aria-label="Help: demo code">?</button></h2>
-        <p class="note">Use this demo code first. It shows that the camera, the model and EDU:BIT work together.</p>
+      <div class="test-top">
+        <div>
+          <h2>Test the camera with EDU:BIT <button class="help plain" data-tip="open" type="button" aria-label="Help: demo code">?</button></h2>
+          <p class="note">Use this demo first. It shows that the camera, the model and EDU:BIT work together.</p>
+          <p class="note" id="codeNote"></p>
+        </div>
+        <a id="openCode" class="btn gold big" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open demo in MakeCode</a>
+      </div>
+      <div class="test-col">
+        <h3>Steps</h3>
+        <ol id="codeSteps" class="steps-list">
+          <li><span>Click <b>Open demo in MakeCode</b>.</span></li>
+          <li><span>Plug in EDU:BIT and click <b>Download</b>.</span></li>
+          <li><span>Close the MakeCode tab.</span></li>
+          <li><span>Come back here and click <b>Connect USB cable</b>.</span></li>
+          <li><span>Show each object to the camera.</span></li>
+        </ol>
+      </div>
+      <div class="test-col">
         <h3>What EDU:BIT should do</h3>
         <ul class="demo" id="demo"></ul>
-        <p class="note" id="codeNote"></p>
-        <a id="openCode" class="btn gold big" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open demo in MakeCode</a>
-        <p class="note">The EDU:BIT extension and blocks are already inside.</p>
-      </div>
-      <div>
-        <ol id="codeSteps">
-          <li>Click <b>Open demo in MakeCode</b>.</li>
-          <li>Plug in EDU:BIT and click <b>Download</b>.</li>
-          <li>Close the MakeCode tab.</li>
-          <li>Come back here and click <b>Connect USB cable</b>.</li>
-          <li>Show each object to the camera. Check the lights on EDU:BIT.</li>
-        </ol>
       </div>
     </section>
 
