@@ -126,13 +126,13 @@ a.gold:hover { background: #f7cb60; }
 .demo rect.on { fill: #ff4b3b; }
 .demo i { width: 18px; height: 18px; flex: none; border-radius: 50%; background: var(--c); }
 .demo b { overflow-wrap: anywhere; }
-.demo-blocks { margin: 20px 0; }
-.demo-blocks img { display: block; width: auto; height: auto; max-width: min(100%, 400px); margin-bottom: 8px; }
+.demo-blocks { margin-top: 20px; }
+.demo-blocks img { display: block; width: auto; height: auto; max-width: min(100%, 400px); }
 .wide, .code-panel { grid-column: 1 / -1; }
 .code-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; }
 .panel ol { padding-left: 1.3em; margin: 0; display: grid; gap: 8px; align-content: start; }
 #codeSteps { margin-bottom: 16px; }
-details .btn, #copy { margin: 10px 0; }
+details .btn { margin: 10px 0; }
 #changeTop { width: fit-content; max-width: 100%; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
 .card { display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 14px; justify-items: start; padding: 20px; border: 1.5px solid var(--line); border-radius: 14px; }
@@ -141,7 +141,6 @@ details .btn, #copy { margin: 10px 0; }
 .match.ok { background: #d5f2e0; }
 .card h3 { margin: 0; font-size: 1.1rem; }
 .card img { width: auto; height: auto; max-width: min(100%, 360px); }
-pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; padding: 18px; overflow: auto; max-height: 420px; font: 14px/1.55 ui-monospace, Consolas, monospace; }
 .note { color: var(--soft); font-size: .95rem; margin-top: 6px; }
 footer { margin-top: 28px; color: var(--soft); font-size: .9rem; display: grid; gap: 6px; max-width: 80ch; }
 
@@ -220,16 +219,9 @@ footer { margin-top: 28px; color: var(--soft); font-size: .9rem; display: grid; 
           <li>Come back here and click <b>Connect USB cable</b>.</li>
           <li>Show each object to the camera. Check the lights on EDU:BIT.</li>
         </ol>
-        <figure class="demo-blocks">
+        <div class="demo-blocks">
           <img src="assets/demo-blocks.webp" width="813" height="732" loading="lazy" alt="Demo blocks: each class name turns on one traffic light and shows one icon">
-          <figcaption class="note">The demo blocks, with Class 1 and Class 2 as the example.</figcaption>
-        </figure>
-        <details>
-          <summary>MakeCode did not open the project? Copy the code</summary>
-          <p class="note">Create a new MakeCode project, add the <b>edubit</b> extension, then paste this in JavaScript.</p>
-          <button class="plain" id="copy" type="button">Copy code</button>
-          <pre id="code" tabindex="0"></pre>
-        </details>
+        </div>
       </div>
     </section>
 
@@ -636,7 +628,6 @@ function projectLink(name) {
   } catch (e) { console.error(e); return 'https://makecode.microbit.org/'; }
 }
 function renderCode() {
-  $('code').textContent = makeCode();
   $('openCode').href = projectLink('EDU:BIT AI Camera');
   // Tell which projects fit the class names of the open model
   document.querySelectorAll('[data-classes]').forEach(card => {
@@ -772,7 +763,6 @@ $('linkForm').onsubmit = e => { e.preventDefault(); openModel($('url').value); }
 $('cancel').onclick = () => $('dialog').close();
 $('dialog').oncancel = e => { if (loading) e.preventDefault(); };
 $('threshold').oninput = e => { $('thresholdOut').textContent = e.target.value + '%'; };
-$('copy').onclick = e => copy($('code').textContent, e.target);
 $('share').onclick = e => copy(location.href, e.target);
 $('usb').onclick = connectUsb;
 $('disconnect').onclick = async () => { dropLink('Disconnected', false); };
