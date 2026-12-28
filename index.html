@@ -108,18 +108,19 @@ a.gold:hover { background: #f7cb60; }
 #codeSteps { margin-bottom: 16px; }
 details .btn, #copy { margin: 10px 0; }
 #changeTop { width: fit-content; max-width: 100%; }
-.panel .flow { margin-top: 12px; grid-auto-flow: column; gap: 8px 36px; }
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
-.card { display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; justify-items: start; padding: 20px; border: 1.5px solid var(--line); border-radius: 14px; }
+.card { display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 14px; justify-items: start; padding: 20px; border: 1.5px solid var(--line); border-radius: 14px; }
+.card-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.match { padding: 6px 12px; border-radius: 8px; background: #fdf0cf; font-size: .95rem; }
+.match.ok { background: #d5f2e0; }
 .card h3 { margin: 0; font-size: 1.1rem; }
-.card img { height: 116px; width: auto; max-width: 100%; object-fit: contain; object-position: left; }
+.card img { width: auto; height: auto; max-width: min(100%, 360px); }
 pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; padding: 18px; overflow: auto; max-height: 420px; font: 14px/1.55 ui-monospace, Consolas, monospace; }
 .note { color: var(--soft); font-size: .95rem; margin-top: 6px; }
 footer { margin-top: 28px; color: var(--soft); font-size: .9rem; display: grid; gap: 6px; max-width: 80ch; }
 
 @media (max-width: 820px) {
   main, .code-panel, .cards { grid-template-columns: minmax(0, 1fr); }
-  .panel .flow { grid-auto-flow: row; }
   .wrap { padding: 16px 12px 40px; }
   .panel { padding: 18px; }
   .target { outline-offset: 0; }
@@ -179,7 +180,7 @@ footer { margin-top: 28px; color: var(--soft); font-size: .9rem; display: grid; 
       <div>
         <h2>Code for EDU:BIT <button class="help plain" data-tip="open" type="button" aria-label="Help: code for EDU:BIT">?</button></h2>
         <p class="note" id="codeNote"></p>
-        <a id="openCode" class="btn gold big" data-project="none" data-name="EDU:BIT AI Camera" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open in MakeCode</a>
+        <a id="openCode" class="btn gold big" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open in MakeCode</a>
         <p class="note">The EDU:BIT extension and blocks are already inside.</p>
       </div>
       <div>
@@ -198,55 +199,81 @@ footer { margin-top: 28px; color: var(--soft); font-size: .9rem; display: grid; 
       </div>
     </section>
 
-    <section class="panel wide" id="changePanel" aria-label="Change the blocks">
+    <section class="panel wide" id="changePanel" aria-label="EDU:BIT projects">
       <div id="changeTop">
-        <h2>Make EDU:BIT do more <button class="help plain" data-tip="change" type="button" aria-label="Help: changing the blocks">?</button></h2>
-        <ol class="flow">
-          <li>Open your project in MakeCode.</li>
-          <li>Drag a new block under your class name.</li>
-          <li>Click Download again.</li>
-        </ol>
+        <h2>EDU:BIT projects <button class="help plain" data-tip="change" type="button" aria-label="Help: EDU:BIT projects">?</button></h2>
+        <p class="note">The same projects as the Cytron tutorials, ready for USB. Use the buttons here, because the code in the tutorials is for Bluetooth.</p>
       </div>
       <div class="cards">
-        <article class="card">
-          <h3>Play a sound</h3>
-          <img src="assets/block-sound.webp" width="508" height="144" loading="lazy" alt="Blocks: if className = Class 1, play a sound">
+        <article class="card" data-classes='["REKA:BIT","MAKER PI RP2040","NOTHING"]'>
+          <h3>Smart Object Sorting System</h3>
+          <img src="assets/project-sorting.webp" width="431" height="350" loading="lazy" alt="Main blocks of the Smart Object Sorting System">
           <ol>
-            <li>Use the Music Bit.</li>
-            <li>In <b>Music</b>, drag <b>play tone</b>.</li>
-            <li>Click the note to change it.</li>
+            <li>Name your classes: <b>REKA:BIT</b>, <b>MAKER PI RP2040</b>, <b>NOTHING</b>.</li>
+            <li>Plug a servo into <b>S1</b>.</li>
+            <li>Change the servo angle, from 0 to 180.</li>
           </ol>
-          <a class="btn line" data-project="sound" data-name="EDU:BIT AI - Play a sound" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open this example</a>
+          <p class="match" hidden></p>
+          <div class="card-links">
+            <a class="btn gold" href="https://makecode.microbit.org/#project:XQAAAALnIAAAAAAAAAA9iImmlGSt1R++5KOWvb8V7D+g6fr7hinam8+y99KP7itIXp6FnM8GSfvMvBOnWF2j1B9Ryy9V7ZbluW8Jv6+CilMgCLyzu4Ps8kZSp47ha+1VMqfMD7zuuoQanjerKStS+MU72/QJS55NQLSipvwcASOlV/9QwcV8HvnjCTlvHEPIAE03wZDUZPUPLsyn6jI9J89s0+WI+qM0ieGb1G0G5Q7AGSVM6gbELFwQnL5kbPB31fepFwiFRVQ0bQxfKjanauR5aJfdMttXJPnKnqodd4JjuuT9G/8CpCYctSD3W/S6uik6YCaP05KiPZAREFvPlbTyGhq2bygR7rAySd13Hu0VadtmP/tddObAv6E0immihGddQnvYUAGamtfjAhIgRGIx14nAYVa5yD4XEhIpZ2p4pbdiUwdplqfv7/KrVQVZ0wvwXTZ5QucyYq0w3EsXX9wuO6Lt5fNvgaRUfy3TmxgLzWge/SaMbTV/+LspP0tnSNdrxJH8+RGcxCJG9AG9q83syumvCRFw69VxT37lHN7xcm7w4BAV9Zb6gaf9S+ivC9QGH5GTc/gvks82zB+xknS3gSNl9LbJ5xdgqPX6s6HxwEd67JRWIh0TXWTqmUbnreK9VIxIR3bDyTav4YmHYl5KhgJeSd8h6Orcyrf9srL8mgezlUCO5bAogxvfdfv2I0lTkafV/xvHVOXNM7UFg3tMqikO3SaeGqf8w/8vG1/jJusJPvymaZ4F+XUnvALtTmE+OUYfMh/D6QZ6Oa0yoGGyqsPJ/Fo1HJqKMB76AIFwDTxU869QIgvsQF3oHquFCtORB/QXIw1E/3CXHRX9ird5KlKSfaNnn1rwfYxjsKpA6nHVedGlgoVYTV8nzmJWnFiIth3wdcPtyU24rnqLkKYJQDuwZCgD3iidBu+RnKu28AqY1ltMxwX9lVzg4KMQA7FY31qlgHJSipTARYfF4SyoTn2bAmLFuplJhzsAgJpW0wP6iBmiTpikrI2oi4RLxmvpjVeKDN5r5fbwcZOE2zU8IDZr6xxCiQHrmDCM9BiM7f3QeEO786DfaJn7phfuq/o2POnoPRLOU6PbnY0agzloq0GV+czu9K8eRZlfMwq51QewBD9aCue+P3tkWiWg+RMdAX3mouOpK7ek7rMiUzTRnkc9fbkOIybXqAHMbKxjoF1FFQJkcObAGuIDq8zqrueGqmP8MAxLwgjBAfuwUvDkkGh0B2pwcSwlijvF46jZ+hosmracjoIU2AIuz+9VM4uG1JqeY0vsXIpSmHLCoHqbuGs8NrMmp2LX3bVJUrrXcK/s0quSMEUeQjyiO1AFnBPHhWth9GwRsTlGildzlOo9I2sUQ28IITDq9bGbI/COdk693RYFx1r8+3aB3XYHGdZ+z+Q8Ra30T+M0sSwH1CV+jxkYJjZ0jdPQieVq5kMmvTDSIBR+osQVMYtguD0K61/2J9uz+ewcO5gCpWNkpuQbmUTfSTBa9/LgC31pzVhgP71BbiStB0RdrhcPrZvZS2sr+BLsjAhsCqej9X4EzFKNoIUM+G2SOQeNPK1hWjqXDsDg9Jr6bdmAv5hhHww3ejjMXGYUbxHv5k+wO+FnZHq22ApTWl4Muek2rZb0tyZ6k8vc6HiLcQFI/AfM+6YZS04ts+zfsYuwQn/1rGt5JQkMrFpYQ5+0HtTLJA1ylRKIBuGA84gP9/DV2CvGk1oRkPTytb9psn/5khG1UOuhtJPx7bnuNZZIAy4IF7F8Ghg/xs7T0km97LYYWvvvYcIKNkSIKmVBbUObUIRvxfSIuFLSYBpqawOPwfh3nNCTD8xD4PdpOy2DRTlh3ig6ixOPyLCfXykuxmoibvCGydCIKJJHwt+yjZEp//AV+v4=" target="_blank" rel="noopener">Open in MakeCode</a>
+            <a class="btn line" href="https://my.cytron.io/tutorial/chapter-2-edubit-with-tm--smart-object-sorting-system" target="_blank" rel="noopener">Tutorial</a>
+          </div>
         </article>
-        <article class="card">
-          <h3>Move a servo</h3>
-          <img src="assets/block-servo.webp" width="431" height="144" loading="lazy" alt="Blocks: if className = Class 1, move a servo">
+        <article class="card" data-classes='["Person A","Person B","Person C","Unknown Face"]'>
+          <h3>Face Recognition Door System</h3>
+          <img src="assets/project-door.webp" width="431" height="398" loading="lazy" alt="Main blocks of the Face Recognition Door System">
           <ol>
-            <li>Plug the servo into <b>S1</b>.</li>
-            <li>In <b>Motors &amp; Servos</b>, drag <b>Set servo position</b>.</li>
-            <li>Change the angle, from 0 to 180.</li>
+            <li>Name your classes: <b>Person A</b>, <b>Person B</b>, <b>Person C</b>, <b>Unknown Face</b>.</li>
+            <li>Plug a servo into <b>S1</b>.</li>
+            <li>Change the sound or the name that is shown.</li>
           </ol>
-          <a class="btn line" data-project="servo" data-name="EDU:BIT AI - Move a servo" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open this example</a>
+          <p class="match" hidden></p>
+          <div class="card-links">
+            <a class="btn gold" href="https://makecode.microbit.org/#project:XQAAAAKOMAAAAAAAAAA9iImmlGSt1R++5KOWvb8V7D+g6fr7hinam8+y99KP7itIXp6FnM8GSfvMvBOnWF2j1B9Ryy9V7ZbluW8Jv6+CilMgCDJANTDGIjTcipuMKUFBeePJmXm7bf0PbrvBdXbGECD5A/mvj9hE//9A4FES7OLthf9CFOKTRHvBe0WSsh8PzW1/yWdUrR6GhONnWaIodJZahSA057sFLHKe9Q6v0vdKTHQW7U3WveV53AcQtV85ZgvkoxvT+qqTN2rzWKRxApDqF3iLihqHE3be63hEzRSTxBFKXD09lj1nAG55K8fKeh0Ig/9Lo4SnYWgE0I5sOZlODXqvelD05fZX9LpRIZzdInfsTKq1YIiZCPzfC1vaAX5I3mOPpdzDy8zCDKvTIctK+UnpzfFKO6pJHGAtzieexfsBk00ABvuh1U0srneD7EJpxhpFfpPGVC5bVqShKNu73jmgQQpBeCIuJ/K2R7rr2geT6aohjo5ApLoMiOweWHws6UGjeghh5oyl2DMtuZ7hk6Se2XVMHb/RMpi/DFG8lgDPWluJ9+awc+EdszD1Bx10riPpP67iiVznPit5de/vBqeAa3QbeZ9jk4hCh4cdUV+01AfZa+9GQzdVTF5u6jIwwcL8RDHIjLfoyDMWe0cCq4fJaaQDa7VzfpeZ0Ithh+XMUJetOngz1B+LGKw41YE8midI6TgTjFbLMYp2bDFvvyKVr8hKVv+bPILDCv/PEDSkVXpbWh7prrhdG/896bQdKWvrQWpHl6TFtBMnpkSYbuO/5FFoHKwJWxhG8yILyEBYVKUJ7mRu7LEeNnPq3ayMwS38hXT2fzaZ7chvmnw26g/5C0YYJZoBJRGTJKQYpUlJkLjrQeWKzJdgQ8OMg713HKylxbPatG4eB5PBF23GcJxe8CVsQ/gFjSrp98oVXtFydGACF3yvtywGLJkFmlPUbGuTY0w38ogKiRZV+SowUxOQOaeCfxo8i+I/9yXTSP7MiEMxfsl0Cqi8vRFsAmDiYQq08OX8IN39iVYsF3bFCFQZGqGadYIjuzVT4uapNjc7lbtvA7KJr9XRHnvY3+5+pb5+0FQXZCNYmGSGxyljUSLC6ymJPikfoWYiMPjr6ivM6x1Xg5MfqIX32m9XIMz3H/0D9TLCw2NOO5YQJZS0Jd5jZN+C2csDSurkDs/S3Rup//k4dP/qBAtRQl6JS32EUtNsB02fP5W68JW0zKg3ACUzXynnAH7iycIYSrt5gB7u4J/0RcFOVKbV5/6tu6em5y9LIWbWbcpRA5s80HFGQn+OasW7qVhuC6CJqqKLhdyVZwbPIH+Jk+lmcCskV2lheFdPziVZFQDs2Ur9agT0kexs609bXI+/qRga0CC6r/zoILcFt1WqvC9jj8kD5B+MUruJARKQc+CGAzCO/qGMbwPju6iCGBRCAmdoYGOdP/E/6uckYgOaNroMBe+hTadl7vl4tReXqBHuCjLZJKYaL6oCEX6hRa1RU8obctgb6A5LZM0VedRkauSh45JTyVfNI/8dV3kf7TpCLoYHafp8cnB/4YAGYyPGSyLMhtvlIUzBOECoVNs6E2VnkuZGRNCotBnpMYSQBOww8xzAAVFnWKRriAvxKsjoRCyaSyg1LvIF9IHfTYNDpQc1q/n8USW5KNUZ2WyA6O56WgMMJbkmc+rG6p9CrbgMMW7iaKFntcS0raL504u6Dg7g/TLrx8/3MtK+UxC8f3NNxAL9zNIQ+8ptFTcbY2tXchbk+5rwZtzdtdor2GesBsDFAh06UQHnTiHQ2xOEUkjQRI/9faa2AxmYiMO83mKzPyPoRPalvk9PX9wVkBdt1RwAyFw5gaUJ5R3VvMwbWJFFNxz0LxO7TWebr/EB1NT9twd8zZvKlbA3Edvc7CwRPmOtkCgJsG8FHfMasSHN+QKxVUEGB+1bQCDClqb4/nogK2+Scu4+qIQfZuJijuZeEFZ1+MOJes3T5Fq4cbc5uh8KBqejAih1PaaIpaFXFVuMvObWrC9XSgTouae+7zY7UPmDIwpWi3V+oIJDU7MzQWUPV6NQU8LO/mG0rl2ZlL/BQG4Fw+DZ+eKWw6GJLIBHl6xqup6qH//tMAzy" target="_blank" rel="noopener">Open in MakeCode</a>
+            <a class="btn line" href="https://my.cytron.io/tutorial/chapter-3-edubit-with-tm--face-recognition-door-system" target="_blank" rel="noopener">Tutorial</a>
+          </div>
         </article>
-        <article class="card">
-          <h3>Run a motor or fan</h3>
-          <img src="assets/block-motor.webp" width="431" height="144" loading="lazy" alt="Blocks: if className = Class 1, run a motor or fan">
+        <article class="card" data-classes='["Slow","High","Stop"]'>
+          <h3>Gesture Controlled Fan</h3>
+          <img src="assets/project-fan.webp" width="406" height="336" loading="lazy" alt="Main blocks of the Gesture Controlled Fan">
           <ol>
+            <li>Name your classes: <b>Slow</b>, <b>High</b>, <b>Stop</b>.</li>
+            <li>Connect the fan motor to <b>M1</b>.</li>
+            <li>Change the speed, from 0 to 255.</li>
+          </ol>
+          <p class="match" hidden></p>
+          <div class="card-links">
+            <a class="btn gold" href="https://makecode.microbit.org/#project:XQAAAALbKQAAAAAAAAA9iImmlGSt1R++5KOWvb8V7D+g6fr7hinam8+y99KP7itIXp6FnM8GSfvMvBOnWF2j1B9Ryy9V7ZbluW8Jv6+CilMgCD4Ln7APyBAcMpvU9+iid6XsQGkU9X47R35xhI07Ga5p2is+yEfLuuM0e8/aR6B8qkp5FoqiXt5v5A7+qqukBCfvmPUvogothP19fMCHHKSHpn72kDhWNRJVWKBNJAo8jx8dsyhJ3CsaHuS7CWM8AYYwbU7JjnSXfN3eEi9CWV59huJ4bg8omrXKcJREHvMP7o7Zd3S36VGgKRdTTI8ww2SocWZhHL5oFEMhu2fI8U+onR2CJHtVSumU/GtIKf3z7Z4nr/0H4Lgl7YH0L2ozd8nl/aF2IQAkEL8dBkQM5wVMI9zneytBwFAuTK1igEFtFuP3dK+uo0Qn1itOttuxRh4EjC1iGh76/GJMPfrTqNax8Qq20fTgdEKehW1ddXTBu8YzsJQ2DLiDVvr8g7yrN68mkSwjCLzcNnQ2PfISrKYFwqa42+vX98qmmL7iyxvr9GvrnmdvaZFjtE/a5BHhoCnJKqRKI7AcPODtHXdMVotA/QZmeOqmPpp0mGg3E5EuSrebOUZjtz9ZuTtE66R6NzyANrNLnbAqeR6c0/TbEWL8/Xtg+GQGTnL52KbDLj2eWXMOo8I8UyM1X6gbszGTaDezDO/Slm+LddrGkhR4NVkHf0Myd7YsrbaEp9VqQa/1hqdV3u8Jt9w7PoMJQbF+lj7reSdSRZcDaRf4ER+l/b98DWQ/lJteridNWawm2U/H8yZsbZhe5T9aElOEkDZUYhxXmyAgfOuwCKqI8VzqZVvm/gSrgwI0+hwiDEfSUQkuyKZ/susunedxwy1NpalyR6+xnX/rUlNhmJh+fBb2+AH47Wtpy+artZRGc8YEGNaghw6AXz86keqZI433kfbvqQMynluxsmETq46NoSdgmxaDmfFjBT4HoT2e54WcAtrZ82fI1hL0quzMe9R7IqTMvRhvpf0ulSA1q0zIIba4JH/xvbDFNAJu9IrILqAERW3uO0QhDUGnr20yjCDGq0xrK3Uj9nW8E0a3Y45yAZ35WB7Ti2L/MLxXvNug7iRA5Dj3qA9dO0mh8RSM6EL+E3/EOSyAWDiJwx8vWUvNRN4gujKRfr2KglgjmzjchqQkjy5WbjX5PwJ8woCP0dJGiKJUuC1kAzt6f89Aq5DBSM9ZwP6Qwgw/4kieCffuKHrJNcGszQ7xE7Qt/Y+GNWweHuua2Gb7miARpHHtB4mtVjNMhRg1AU/zLcggtWSSnXDfhEsIgqyjHvQMX9F6DeH+noCM+Wo3KBR9AdJ/EUxaYr9YPOWZuxQpy/O75bnEZsjRxQ4iibO+M2k7j8t9XCv6vdsNxuXLjkqdgmKxJdSY5xhrp0RhAYJwB+eeefeKKoKom4WJffHmc5iobsp+pEbN21rplLmiyPvq5YVANnIu22L+0Y263F0VQHZRGWHXz6oZcSRfWbG1IIj1rQd1WHOPoQ1DrHCixPbCVMa53Ph1K4fTX9z29P420PpVysiyQBG1JzqEFAO3Cm/VhJ8S9EFk8uO8RDNlhBopPUbwrpc35d550Iqk2Je3RJdAy/d5F5+lmaVIW7373giK+aCysIhYDlPtINdm1E+4tq14G8/GNsQdMvr6hWE/o9/4QR/1eQG3FnvTjdSbs2CO7UoFEnbBXy6f24f+kz/l1onUUXomR1qx4iIWgTCN/Wq53Z3fXcAWZccLoQYI768jUJSEKEosicIt+ZyqFvPIFG62zsOAvuO3d54lA0AJgfoBVHvooCRnkyyg04LCUe23r7hagctxCSuE5sLjeK8u52TsfxIP0HzeheeOSY+e828sGC5kuLQeqg7b9xVvvLkl+qXy8V44osD/CBiOedh4YGlpNcIQcEdvBsY3xCMSHaRuh/FPULtdBElolTA7cNFN7YoA/WWBnm11mvxdbW0=" target="_blank" rel="noopener">Open in MakeCode</a>
+            <a class="btn line" href="https://my.cytron.io/tutorial/chapter-4-edubit-with-tm-gesture-controlled-fan" target="_blank" rel="noopener">Tutorial</a>
+          </div>
+        </article>
+        <article class="card" data-classes='["On","Off"]'>
+          <h3>Color Controlled Motor System</h3>
+          <img src="assets/project-color.webp" width="415" height="350" loading="lazy" alt="Main blocks of the Color Controlled Motor System">
+          <ol>
+            <li>Name your classes: <b>On</b>, <b>Off</b> (green for On, red for Off).</li>
             <li>Connect the motor to <b>M1</b>.</li>
-            <li>In <b>Motors &amp; Servos</b>, drag <b>Run motor</b>.</li>
-            <li>Add <b>Brake motor</b> under <b>else</b> to stop it.</li>
+            <li>Change the motor speed or the icon.</li>
           </ol>
-          <a class="btn line" data-project="motor" data-name="EDU:BIT AI - Run a motor or fan" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open this example</a>
+          <p class="match" hidden></p>
+          <div class="card-links">
+            <a class="btn gold" href="https://makecode.microbit.org/#project:XQAAAAKQHAAAAAAAAAA9iImmlGSt1R++5KOWvb8V7D+g6fr7hinam8+y99KP7itIXp6FnM8GSfvMvBOnWF2j1B9Ryy9V7ZbluW8Jv6+CilMgCA37lMEiAMHyCgC2vabxO1L/mEOEJOOvobuU1x4Cz+HZAIk9qXYMNREvdwVRANac6d9vnWqOaQTMgC38ni7kGDKCsP7+7Kva+gLT/KMg3IyCZZgSN1WFCx36Nn8fNULtZghmitEcXH4FWRKkyIoDE9SdzuQZY0SxNYy2j9H7BBjqvprxmaYQCDHBPW80F+KVQHuFToX90r1/UdegBpfg1elISgbtn2eS4j2xqQN3au098ba/XGFYH98Ivt/hmP76MZGsDlhqXqwll0bV4dAiUgcu5MHqAyAuQ62fzkBiw6zrZYseynB9kRdyo760oslm+Aj7CXlhzmmE8QXrAKSl7B5TKCEYbtycnoStOPmzD4YGiX5WxQwATFbtVujrJZALPZKXbabfO46UB6+RKSK/nTv9fopfnCvYFH7xuGNBOMBl7ZBJSwXk8UQV5PEh9oIV+5/WE8+ulQevpt+OtiNW6gNK93nodFIwq5J/YPw4Z525Dsk7Os6aWR51mDkfPsiwADU9eSCcV/QWLrJ7zMqWDIJB7pm1rte9GQsu4HJ+4xmSGa5LYCxMB0oGhyXJgcAhCgSXzYYJuElrdIX/oDtZMnIuus2itjINVanKBuueC7AYf1FoBX63zrhoVFzbo1eqzKLEyjMQe5L/bfcDt+9KoCtb3N8PFsZxjtFWGg5NZvcgKttYZsJtBBkNDs72W8JFY/f5uiO2l1xmhz4Pg+gZZH2UmYB06038dsdgy/puhdgqW6dP0lNEQ11+oqnS35t1qwsLZTLqNBXEJTKO4UR3LTFguNfp1OWvSDayjd9nNMOObIXqj6oQA59uczlPGb7A7fcw3lRXRx+g+AefxaIB5HP1Z8bHnawHTai6fr5jKs/OTnNnpEnH0wcp3CXKpnJvLAQv/jtywSbSgvk5RCxmEGGUpyBt9FYY47zvP8/A3zKXhaZQKpbcauh6aWNuT1FRif9hEAbcIFkqEd9EwXSq/s/trKspMS89npMQwAxnX6YeVK2bYqLqaaATQ+uzQr1YNH8WAcsbDlb9EBCOoSBvQHbRgdz0WLW4YTPEzyVoF0iddK3cppb9nH9wbEfw4w49GvWTdytX4BUwYen4xPXMvpnEOyjHxAhI0bz574Y75gIPwpJjTGUnAgnN6tVTMkxQDh0x2WZBX49hpM1jcO1Cq84MnQ85yiI5KOFSt3Zq7kS6YwMR0IIR73H//FiD0aP05IkXpWsZbrue9Ep0p9Z1jVtA1/I+spL5AwZf+kcTfnRhNvpl5Ih8NFyPGDUSTWI7CR2RhobVYW73HAzSfcoDeiQKZOW5TobuVutPvo6gg5X8F6n14Fr9WnbFzsguaC2Hl5OLlUOzRFF0+j8He8dgYHnZpnYeBT1qXiWJp2wVQ31vYieDR6CkG4RFAOwRh/0IPAsuxVxSokIcM0s/H0A3MmS78hco1FlfSetjA6S6brO1RN6huf1tV7lno9Lhj8ptGDuujvlM4jBfNZIVt2nD1YvjI7JIxaNRf9Xn/Nd7ywvwfp+2fQvTjz7TMIcEeOEiJ5AjsonJLt1n/P8E+p821Bvu59EwE1oVDzAieGQpexvnEptqNWkP7eo+r0UiXRwWYmxvJKPL/kS9uxBBYoalldmjhOsHZAtuY/WmRoILj4svgJrA+5pk72N23jIKDsbFFAg2Ns8PFAp91qKA62roiKHa0sjm7hm6VulMKH0OTNao+2EvK0dUsgaMQbLR2i5vEFVM7mBaftJAq8AqsR6BedZYkMwkwr5DuuiPiO8vJhSLRLkUwMEdPg6XMk6UCqYA15J/bYkarJbBY2T6Qsg2C5P47GP6E1hQ9Wv7g/YmakghPc9OgUhJCle+uQ1OmgzIqDOzFTOtaTN+7HJc3qqstpG4UzYlaNFC5jN/2u/+Mr/g" target="_blank" rel="noopener">Open in MakeCode</a>
+            <a class="btn line" href="https://my.cytron.io/tutorial/chapter-5-edubit-with-tm-color-controlled-light-system" target="_blank" rel="noopener">Tutorial</a>
+          </div>
         </article>
-        <article class="card">
-          <h3>Light up the RGB Bit</h3>
-          <img src="assets/block-rgb.webp" width="431" height="144" loading="lazy" alt="Blocks: if className = Class 1, light up the rgb bit">
+        <article class="card" data-classes='["REKA:BIT","MAKER PI RP2040"]'>
+          <h3>Object Counter Display</h3>
+          <img src="assets/project-counter.webp" width="362" height="288" loading="lazy" alt="Main blocks of the Object Counter Display">
           <ol>
-            <li>Use the RGB Bit.</li>
-            <li>In <b>RGB Bit</b>, drag <b>set all RGB pixels</b>.</li>
-            <li>Pick a different color for each class.</li>
+            <li>Name your classes: <b>REKA:BIT</b>, <b>MAKER PI RP2040</b>.</li>
+            <li>No extra parts. Buttons A and B reset the count.</li>
+            <li>Change the letter that is shown.</li>
           </ol>
-          <a class="btn line" data-project="rgb" data-name="EDU:BIT AI - Light up the RGB Bit" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open this example</a>
+          <p class="match" hidden></p>
+          <div class="card-links">
+            <a class="btn gold" href="https://makecode.microbit.org/#project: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" target="_blank" rel="noopener">Open in MakeCode</a>
+            <a class="btn line" href="https://my.cytron.io/tutorial/chapter-6-edubit-with-tm-color-controlled-light-sy" target="_blank" rel="noopener">Tutorial</a>
+          </div>
         </article>
       </div>
     </section>
@@ -527,39 +554,20 @@ async function connectUsb() {
 const EXTENSION = 'github:CytronTechnologies/pxt-edubit#v1.15.0';
 // Each block: [JavaScript, block type, block fields]
 const field = (name, value) => `<field name="${name}">${value}</field>`;
-const slider = (name, value, max) => `<value name="${name}"><shadow type="math_number_minmax"><mutation min="0" max="${max}" precision="0"></mutation>${field('SLIDER', value)}</shadow></value>`;
 const B = {
   led: (color, state) => [`edubitTrafficLightBit.setLed(LedColor.${color}, edubitTrafficLightBit.digitalStatePicker(DigitalIoState.${state}))`, 'edubit_set_led',
     `${field('color', 'LedColor.' + color)}<value name="state"><shadow type="edubit_digital_state_picker">${field('state', 'DigitalIoState.' + state)}</shadow></value>`],
   icon: name => [`basic.showIcon(IconNames.${name})`, 'basic_show_icon', field('i', 'IconNames.' + name)],
   clear: () => ['basic.clearScreen()', 'device_clear_display', ''],
-  tone: hz => [`music.play(music.tonePlayable(${hz}, music.beat(BeatFraction.Whole)), music.PlaybackMode.InBackground)`, 'music_playable_play',
-    `${field('playbackMode', 'music.PlaybackMode.InBackground')}<value name="toPlay"><shadow type="music_string_playable"></shadow><block type="music_tone_playable"><value name="note"><shadow type="device_note">${field('name', hz)}</shadow></value><value name="duration"><shadow type="device_beat">${field('fraction', 'BeatFraction.Whole')}</shadow></value></block></value>`],
-  servo: deg => [`edubitMotors.setServoPosition(ServoChannel.S1, ${deg})`, 'edubit_set_servo_position', field('servo', 'ServoChannel.S1') + slider('position', deg, 180)],
-  motor: speed => [`edubitMotors.runMotor(MotorChannel.M1, MotorDirection.Forward, ${speed})`, 'edubit_run_motor',
-    field('motor', 'MotorChannel.M1') + field('direction', 'MotorDirection.Forward') + slider('speed', speed, 255)],
-  brake: () => ['edubitMotors.brakeMotor(MotorChannel.M1)', 'edubit_brake_motor', field('motor', 'MotorChannel.M1')],
-  rgb: color => [`edubitRgbBit.showColor(edubitRgbBit.colors(RgbColors.${color}))`, 'edubit_show_color',
-    `<value name="color"><shadow type="colorNumberPicker">${field('value', '0xff0000')}</shadow><block type="edubit_colors">${field('color', 'RgbColors.' + color)}</block></value>`],
-  rgbOff: () => ['edubitRgbBit.clear()', 'edubit_clear_pixels', ''],
 };
-// What each example adds: on(i) for class number i, off for no class
-const EXTRAS = {
-  none: { on: () => [], off: [] },
-  sound: { on: i => [B.tone([523, 392, 659, 330][i % 4])], off: [] },
-  servo: { on: i => [B.servo(i ? 0 : 90)], off: [B.servo(0)] },
-  motor: { on: i => [i ? B.brake() : B.motor(128)], off: [B.brake()] },
-  rgb: { on: i => [B.rgb(['Red', 'Yellow', 'Green', 'Blue'][i % 4])], off: [B.rgbOff()] },
-};
-function program(extra) {
-  const e = EXTRAS[extra];
+function program() {
   return {
-    cases: codes.map((_, i) => [B.led('All', 'Off'), B.led(['Red', 'Yellow', 'Green'][i] || 'All', 'On'), ...e.on(i), B.icon(ICONS[i % ICONS.length][0])]),
-    other: [B.led('All', 'Off'), ...e.off, B.clear()],
+    cases: codes.map((_, i) => [B.led('All', 'Off'), B.led(['Red', 'Yellow', 'Green'][i] || 'All', 'On'), B.icon(ICONS[i % ICONS.length][0])]),
+    other: [B.led('All', 'Off'), B.clear()],
   };
 }
-function makeCode(extra = 'none') {
-  const p = program(extra), lines = list => list.map(b => `        ${b[0]}\n`).join('');
+function makeCode() {
+  const p = program(), lines = list => list.map(b => `        ${b[0]}\n`).join('');
   const cases = p.cases.map((list, i) => `${i ? ' else if' : '    if'} (className == ${JSON.stringify(codes[i])}) {\n${lines(list)}    }`).join('');
   return `serial.onDataReceived(serial.delimiters(Delimiters.NewLine), function () {
     className = serial.readUntil(serial.delimiters(Delimiters.NewLine))
@@ -570,8 +578,8 @@ let className = ""
 serial.redirectToUSB()
 `;
 }
-function makeBlocks(extra) {
-  const p = program(extra);
+function makeBlocks() {
+  const p = program();
   const esc = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
   const chain = list => list.reduceRight((next, [, type, inner]) => `<block type="${type}">${inner}${next && `<next>${next}</next>`}</block>`, '');
   const variable = field('VAR', 'className').replace('>', ' id="className">');
@@ -581,10 +589,10 @@ function makeBlocks(extra) {
   return `<xml xmlns="https://developers.google.com/blockly/xml"><variables><variable id="className">className</variable></variables><block type="pxt-on-start" x="20" y="20"><statement name="HANDLER"><block type="serial_redirect_to_usb"></block></statement></block><block type="serial_on_data_received" x="290" y="20"><value name="delimiters">${line}</value><statement name="HANDLER"><block type="variables_set">${variable}<value name="VALUE">${zero}<block type="serial_read_until"><value name="delimiter">${line}</value></block></value><next><block type="controls_if"><mutation${codes.length > 1 ? ` elseif="${codes.length - 1}"` : ''} else="1"></mutation>${cases}<statement name="ELSE">${chain(p.other)}</statement></block></next></block></statement></block></xml>`;
 }
 // A MakeCode link that already holds the whole project: extension, blocks and class names
-function projectLink(extra, name) {
+function projectLink(name) {
   try {
     const source = {
-      'main.blocks': makeBlocks(extra), 'main.ts': makeCode(extra), 'README.md': '',
+      'main.blocks': makeBlocks(), 'main.ts': makeCode(), 'README.md': '',
       'pxt.json': JSON.stringify({ name, description: '', dependencies: { core: '*', microphone: '*', edubit: EXTENSION },
         files: ['main.blocks', 'main.ts', 'README.md'], preferredEditor: 'blocksprj' }),
     };
@@ -594,7 +602,14 @@ function projectLink(extra, name) {
 }
 function renderCode() {
   $('code').textContent = makeCode();
-  document.querySelectorAll('[data-project]').forEach(a => { a.href = projectLink(a.dataset.project, a.dataset.name); });
+  $('openCode').href = projectLink('EDU:BIT AI Camera');
+  // Tell which projects fit the class names of the open model
+  document.querySelectorAll('[data-classes]').forEach(card => {
+    const missing = JSON.parse(card.dataset.classes).filter(c => !codes.includes(c)), note = card.querySelector('.match');
+    note.hidden = !model;
+    note.classList.toggle('ok', !missing.length);
+    note.textContent = missing.length ? 'Your model does not have: ' + missing.join(', ') : 'Your model fits this project.';
+  });
   $('codeNote').textContent = model ? 'Your class names are already in the project: ' + codes.join(', ') + '.'
     : 'Open your model first, so your class names are put in the project.';
 }
@@ -630,8 +645,8 @@ const TIPS = [
     teacher: 'Turn on the EDU:BIT power switch.' },
   { id: 'face', at: 'face', title: 'Try it',
     text: 'Show an object. The picture is an example. The real EDU:BIT follows your blocks.' },
-  { id: 'change', at: 'changeTop', title: 'Make it do more',
-    text: 'Add sounds, servos, motors or colors. Pick an example below.' },
+  { id: 'change', at: 'changeTop', title: 'Try a project',
+    text: 'Name your classes as shown, open the project, then click Download.' },
 ];
 let tipAt = 0;
 const isShown = el => el.getClientRects().length > 0;
