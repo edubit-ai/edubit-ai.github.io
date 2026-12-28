@@ -87,7 +87,7 @@ input[type=range] { width: 100%; accent-color: var(--board); min-height: 30px; }
 .link-title.on .link-face { fill: #3ddc7f; }
 .link-title .help { flex: none; margin-left: 0; }
 .kit { display: block; width: 100%; max-width: 520px; margin: 16px auto 18px; border-radius: 12px; }
-.led { fill: #454d4e; }
+.led { fill: #4a5052; }
 .led.on { fill: #ff4b3b; filter: drop-shadow(0 0 7px #ff2020) drop-shadow(0 0 12px #ff2020); }
 .lamp { fill: rgb(20 10 10 / .45); }
 .pow { --c: #ff5a3c; fill: var(--c); opacity: 0; }
@@ -193,10 +193,10 @@ footer { margin-top: 28px; color: var(--soft); font-size: .9rem; display: grid; 
     <section class="board" id="boardPanel" aria-label="EDU:BIT">
       <h2 class="link-title" id="linkTitle"><svg class="link-face" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17"/><g fill="#111213"><circle cx="11.5" cy="13" r="2.4"/><circle cx="22.5" cy="13" r="2.4"/></g><path id="linkMouth" d="M10 25q7-7 14 0" fill="none" stroke="#111213" stroke-width="2.6" stroke-linecap="round"/></svg><span id="linkText" aria-live="polite">EDU:BIT not connected</span> <button class="help plain" data-tip="connect" type="button" aria-label="Help: connecting EDU:BIT">?</button></h2>
       <svg class="kit" id="face" viewBox="0 0 1500 1186" role="img" aria-label="EDU:BIT kit">
-        <image href="assets/edubit-board.webp" width="1500" height="1186"/>
+        <image href="assets/edubit-3d.webp" width="1500" height="1186"/>
         <g id="leds"></g>
-        <g id="power"><circle class="pow" cx="375" cy="73" r="13" style="--c:#2bf07c"/><circle class="pow rgb" cx="968" cy="871" r="20" style="--c:#19e86a"/><circle class="pow rgb" cx="968" cy="945" r="20" style="--c:#19e86a"/><circle class="pow rgb" cx="968" cy="1017" r="20" style="--c:#19e86a"/><circle class="pow rgb" cx="968" cy="1089" r="20" style="--c:#19e86a"/></g>
-        <g id="lamps"><circle class="lamp" cx="1186" cy="866" r="51" style="--c:#ff2d2d"/><circle class="lamp" cx="1186" cy="971" r="51" style="--c:#ffd21f"/><circle class="lamp" cx="1186" cy="1077" r="51" style="--c:#22e06b"/></g>
+        <g id="power"><circle class="pow" cx="375" cy="73" r="13" style="--c:#2bf07c"/><circle class="pow rgb" cx="967" cy="871" r="19" style="--c:#19e86a"/><circle class="pow rgb" cx="967" cy="944" r="19" style="--c:#19e86a"/><circle class="pow rgb" cx="967" cy="1017" r="19" style="--c:#19e86a"/><circle class="pow rgb" cx="967" cy="1089" r="19" style="--c:#19e86a"/></g>
+        <g id="lamps"><circle class="lamp" cx="1187" cy="865" r="49" style="--c:#ff2d2d"/><circle class="lamp" cx="1187" cy="970" r="49" style="--c:#ffd21f"/><circle class="lamp" cx="1187" cy="1076" r="49" style="--c:#22e06b"/></g>
       </svg>
       <p class="sending" id="sending">No class yet</p>
       <p class="status" id="status" role="status">Plug in EDU:BIT, then click the button</p>
@@ -758,7 +758,7 @@ addEventListener('resize', () => placeTip(false));
 
 /* ---------- Start ---------- */
 document.querySelectorAll('.pow').forEach((el, i) => el.style.setProperty('--i', el.classList.contains('rgb') ? (i - 1) * 7 : i));
-$('leds').innerHTML = [142, 180, 218, 256, 294].map(y => [891, 929, 967, 1005, 1043]
+$('leds').innerHTML = [146, 186, 226, 266, 306].map(y => [889, 928, 967, 1006, 1045]
   .map(x => `<rect class="led" x="${x - 6}" y="${y - 12}" width="12" height="24" rx="3"/>`).join('')).join('');
 drawBoard();
 renderCode();
