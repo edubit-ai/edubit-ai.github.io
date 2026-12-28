@@ -110,6 +110,16 @@ a.gold:hover { background: #f7cb60; }
 .line { box-shadow: inset 0 0 0 1.5px currentColor; }
 .line:hover { background: var(--page); }
 .big { min-height: 54px; padding: 12px 26px; font-size: 1.15rem; font-weight: 700; margin: 14px 0; }
+.code-panel h3 { margin: 20px 0 10px; font-size: 1.05rem; }
+.demo { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.demo li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 10px; }
+.demo svg { width: 38px; height: 38px; flex: none; border-radius: 6px; background: #16191b; }
+.demo rect { fill: #3a4143; }
+.demo rect.on { fill: #ff4b3b; }
+.demo i { width: 18px; height: 18px; flex: none; border-radius: 50%; background: var(--c); }
+.demo b { overflow-wrap: anywhere; }
+.demo-blocks { margin: 20px 0; }
+.demo-blocks img { display: block; width: auto; height: auto; max-width: min(100%, 400px); margin-bottom: 8px; }
 .wide, .code-panel { grid-column: 1 / -1; }
 .code-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; }
 .panel ol { padding-left: 1.3em; margin: 0; display: grid; gap: 8px; align-content: start; }
@@ -184,20 +194,28 @@ footer { margin-top: 28px; color: var(--soft); font-size: .9rem; display: grid; 
       <button class="plain" id="disconnect" type="button" style="width:100%" hidden>Disconnect</button>
     </section>
 
-    <section class="panel code-panel" id="codePanel" aria-label="Code for EDU:BIT">
+    <section class="panel code-panel" id="codePanel" aria-label="Test the camera with EDU:BIT">
       <div>
-        <h2>Code for EDU:BIT <button class="help plain" data-tip="open" type="button" aria-label="Help: code for EDU:BIT">?</button></h2>
+        <h2>Test the camera with EDU:BIT <button class="help plain" data-tip="open" type="button" aria-label="Help: demo code">?</button></h2>
+        <p class="note">Use this demo code first. It shows that the camera, the model and EDU:BIT work together.</p>
+        <h3>What EDU:BIT should do</h3>
+        <ul class="demo" id="demo"></ul>
         <p class="note" id="codeNote"></p>
-        <a id="openCode" class="btn gold big" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open in MakeCode</a>
+        <a id="openCode" class="btn gold big" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open demo in MakeCode</a>
         <p class="note">The EDU:BIT extension and blocks are already inside.</p>
       </div>
       <div>
         <ol id="codeSteps">
-          <li>Click <b>Open in MakeCode</b>.</li>
+          <li>Click <b>Open demo in MakeCode</b>.</li>
           <li>Plug in EDU:BIT and click <b>Download</b>.</li>
           <li>Close the MakeCode tab.</li>
           <li>Come back here and click <b>Connect USB cable</b>.</li>
+          <li>Show each object to the camera. Check the lights on EDU:BIT.</li>
         </ol>
+        <figure class="demo-blocks">
+          <img src="assets/demo-blocks.webp" width="813" height="732" loading="lazy" alt="Demo blocks: each class name turns on one traffic light and shows one icon">
+          <figcaption class="note">The demo blocks, with Class 1 and Class 2 as the example.</figcaption>
+        </figure>
         <details>
           <summary>MakeCode did not open the project? Copy the code</summary>
           <p class="note">Create a new MakeCode project, add the <b>edubit</b> extension, then paste this in JavaScript.</p>
@@ -619,6 +637,17 @@ function renderCode() {
     note.classList.toggle('ok', !missing.length);
     note.textContent = missing.length ? 'Your model does not have: ' + missing.join(', ') : 'Your model fits this project.';
   });
+  const light = [['red light', '#e0242c'], ['yellow light', '#f0b90b'], ['green light', '#17a350']];
+  const row = (name, bits, text, color) => {
+    const li = document.createElement('li');
+    li.innerHTML = '<svg viewBox="0 0 50 50" aria-hidden="true">' + [...bits].map((b, n) => `<rect x="${n % 5 * 9 + 4}" y="${(n / 5 | 0) * 9 + 4}" width="6" height="6" rx="1"${b === '1' ? ' class="on"' : ''}/>`).join('') + `</svg><i style="--c:${color}"></i><span><b></b><br>${text}</span>`;
+    li.querySelector('b').textContent = name;
+    return li;
+  };
+  $('demo').replaceChildren(...codes.map((c, i) => {
+    const [text, color] = light[i] || ['all three lights', 'linear-gradient(#e0242c 33%, #f0b90b 33% 66%, #17a350 66%)'];
+    return row(c, ICONS[i % ICONS.length][1], text[0].toUpperCase() + text.slice(1) + ' and this icon', color);
+  }), row('Not sure', '0'.repeat(25), 'All lights off', '#c9d4d0'));
   $('codeNote').textContent = model ? 'Your class names are already in the project: ' + codes.join(', ') + '.'
     : 'Open your model first, so your class names are put in the project.';
 }
@@ -644,8 +673,8 @@ const TIPS = [
   { id: 'threshold', at: 'slider', live: true, title: 'How sure must the AI be?',
     text: 'Below this level, nothing is detected.',
     teacher: '80% is a good start.' },
-  { id: 'open', at: 'openCode', title: 'Get the code',
-    text: 'Click here. The project opens in MakeCode with everything inside.',
+  { id: 'open', at: 'openCode', title: 'Get the demo code',
+    text: 'Click here. The demo opens in MakeCode with everything inside.',
     teacher: 'Open the model first, so the class names match.' },
   { id: 'steps', at: 'codeSteps', title: 'Put it on EDU:BIT',
     text: 'Click Download in MakeCode, then close that tab.' },
