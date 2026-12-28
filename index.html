@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teachable Machine to micro:bit</title>
-<meta name="description" content="Connect your Teachable Machine model to a micro:bit over Bluetooth or USB.">
+<title>EDU:BIT AI Camera</title>
+<meta name="description" content="Show an object to the camera and make EDU:BIT react. For the Cytron EDU:BIT kit, over USB.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5'><rect width='5' height='5' fill='%230d3b36'/><path d='M1 0h1v1H1zM3 0h1v1H3zM0 1h5v2H0zM1 3h3v1H1zM2 4h1v1H2z' fill='%23ff4d5e'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,24 +86,40 @@ input[type=range] { width: 100%; accent-color: var(--board); min-height: 30px; }
 .link-title.on span { color: #7df0a8; }
 .link-title.on .link-face { fill: #3ddc7f; }
 .link-title .help { flex: none; margin-left: 0; }
-.microbit { display: block; width: 100%; max-width: 440px; margin: 16px auto 18px; font-family: Lexend, system-ui, sans-serif; font-weight: 700; }
-.led { fill: #2b2d2e; }
-.led.on { fill: #ff3b3b; filter: drop-shadow(0 0 5px #ff2020) drop-shadow(0 0 9px #ff2020); }
+.kit { display: block; width: 100%; max-width: 520px; margin: 16px auto 18px; border-radius: 12px; }
+.led { fill: #454d4e; }
+.led.on { fill: #ff4b3b; filter: drop-shadow(0 0 3px #ff2020) drop-shadow(0 0 5px #ff2020); }
+.lamp { fill: rgb(20 10 10 / .5); }
+.lamp.on { fill: color-mix(in srgb, var(--c) 45%, transparent); stroke: #fff; stroke-width: 2; filter: drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 12px var(--c)); }
 .sending { text-align: center; font-size: 1.5rem; font-weight: 700; min-height: 2.3rem; overflow-wrap: anywhere; }
 .status { text-align: center; color: #b9d3cc; margin-bottom: 18px; }
 .status.bad { color: #ffc2c8; }
-.connect { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.connect { display: grid; }
 
-/* Code */
-.code-panel { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 28px; }
-.code-panel ol { padding-left: 1.3em; margin: 14px 0; display: grid; gap: 8px; }
-.code-top { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-bottom: 10px; }
-select { min-height: 44px; border-radius: 10px; border: 1.5px solid var(--soft); background: #fff; padding: 0 12px; }
+/* Code and projects */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 18px; border-radius: 10px; font-weight: 500; text-decoration: none; }
+a.gold:hover { background: #f7cb60; }
+.line { box-shadow: inset 0 0 0 1.5px currentColor; }
+.line:hover { background: var(--page); }
+.big { min-height: 54px; padding: 12px 26px; font-size: 1.15rem; font-weight: 700; margin: 14px 0; }
+.wide, .code-panel { grid-column: 1 / -1; }
+.code-panel, .pdf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; }
+.panel ol { padding-left: 1.3em; margin: 0; display: grid; gap: 8px; align-content: start; }
+#codeSteps { margin-bottom: 16px; }
+details .btn, #copy { margin: 10px 0; }
+#changeTop { width: fit-content; max-width: 100%; }
+.panel .flow { margin-top: 12px; grid-auto-flow: column; gap: 8px 36px; }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+.card { display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; justify-items: start; padding: 20px; border: 1.5px solid var(--line); border-radius: 14px; }
+.card h3 { margin: 0; font-size: 1.1rem; }
+.card img { height: 116px; width: auto; max-width: 100%; object-fit: contain; object-position: left; }
 pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; padding: 18px; overflow: auto; max-height: 420px; font: 14px/1.55 ui-monospace, Consolas, monospace; }
-.note { color: var(--soft); font-size: .95rem; }
+.note { color: var(--soft); font-size: .95rem; margin-top: 6px; }
+footer { margin-top: 28px; color: var(--soft); font-size: .9rem; display: grid; gap: 6px; max-width: 80ch; }
 
 @media (max-width: 820px) {
-  main, .code-panel { grid-template-columns: minmax(0, 1fr); }
+  main, .code-panel, .pdf, .cards { grid-template-columns: minmax(0, 1fr); }
+  .panel .flow { grid-auto-flow: row; }
   .wrap { padding: 16px 12px 40px; }
   .panel { padding: 18px; }
   .target { outline-offset: 0; }
@@ -113,8 +129,8 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
 <body>
 <div class="wrap">
   <header>
-    <h1>Teachable Machine to micro:bit</h1>
-    <p>The camera recognizes, the micro:bit reacts.</p>
+    <h1>EDU:BIT AI Camera</h1>
+    <p>Show an object to the camera. EDU:BIT reacts.</p>
     <button class="plain" id="guideOpen" type="button">Guide</button>
   </header>
 
@@ -143,58 +159,119 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
       </div>
     </section>
 
-    <section class="board" id="boardPanel" aria-label="micro:bit">
-      <h2 class="link-title" id="linkTitle"><svg class="link-face" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17"/><g fill="#111213"><circle cx="11.5" cy="13" r="2.4"/><circle cx="22.5" cy="13" r="2.4"/></g><path id="linkMouth" d="M10 25q7-7 14 0" fill="none" stroke="#111213" stroke-width="2.6" stroke-linecap="round"/></svg><span id="linkText" aria-live="polite">micro:bit not connected</span> <button class="help plain" data-tip="connect" type="button" aria-label="Help: connecting the micro:bit">?</button></h2>
-      <!-- Front of a micro:bit V2. 10 units = 1 mm (board is 51.6 x 42 mm) -->
-      <svg class="microbit" id="face" viewBox="0 -16 516 436" aria-hidden="true">
-        <defs><clipPath id="boardShape"><rect width="516" height="420" rx="30"/></clipPath></defs>
-        <path d="M211-14h94v18h-94z" fill="#aeb4b6"/><path d="M233-9h50v7h-50z" fill="#7f8689"/>
-        <g clip-path="url(#boardShape)">
-          <path d="M0 0h516v420H0z" fill="#111213"/>
-          <path d="M0 0h118L0 113zM118 0h60l-60 58zM178 0h30l-30 28z" fill="#3adcfe"/>
-          <g id="edge"></g>
-        </g>
-        <rect x="220" y="56" width="77" height="41" rx="20.5" fill="none" stroke="#edb93f" stroke-width="10"/>
-        <circle cx="240" cy="76.5" r="5.5" fill="#edb93f"/><circle cx="277" cy="76.5" r="5.5" fill="#edb93f"/>
-        <circle cx="334" cy="98" r="3.5" fill="none" stroke="#edb93f" stroke-width="1.5"/>
-        <g fill="none" stroke="#8d9496" stroke-width="2"><rect x="347.5" y="83" width="7" height="12" rx="3.5" fill="#8d9496"/><path d="M344 91a7 7 0 0 0 14 0M351 98v5M346 103h10"/></g>
+    <section class="board" id="boardPanel" aria-label="EDU:BIT">
+      <h2 class="link-title" id="linkTitle"><svg class="link-face" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17"/><g fill="#111213"><circle cx="11.5" cy="13" r="2.4"/><circle cx="22.5" cy="13" r="2.4"/></g><path id="linkMouth" d="M10 25q7-7 14 0" fill="none" stroke="#111213" stroke-width="2.6" stroke-linecap="round"/></svg><span id="linkText" aria-live="polite">EDU:BIT not connected</span> <button class="help plain" data-tip="connect" type="button" aria-label="Help: connecting EDU:BIT">?</button></h2>
+      <svg class="kit" id="face" viewBox="0 0 576 458" role="img" aria-label="EDU:BIT kit">
+        <image href="assets/edubit.webp" width="576" height="458"/>
+        <rect x="326" y="48" width="86" height="77" fill="#1f2627"/>
         <g id="leds"></g>
-        <g fill="#a3a9ab"><rect x="25" y="179" width="61" height="61" rx="3"/><rect x="433" y="179" width="61" height="61" rx="3"/></g>
-        <circle cx="55.5" cy="209.5" r="16" fill="#0b0c0c"/><circle cx="463.5" cy="209.5" r="16" fill="#0b0c0c"/>
-        <g fill="#7a4a4c"><circle cx="36" cy="190" r="6"/><circle cx="75" cy="190" r="6"/><circle cx="36" cy="229" r="6"/><circle cx="75" cy="229" r="6"/><circle cx="444" cy="190" r="6"/><circle cx="483" cy="190" r="6"/><circle cx="444" cy="229" r="6"/><circle cx="483" cy="229" r="6"/></g>
-        <circle cx="13" cy="209" r="4.5" fill="#fff"/><circle cx="504" cy="209" r="4.5" fill="#fff"/>
-        <path d="M20 285l36-34v34zM462 136h36l-36 34z" fill="#3adcfe"/>
-        <g font-size="17" fill="#17191a"><text x="40" y="282">A</text><text x="464" y="153">B</text></g>
-        <circle cx="473.5" cy="300" r="22" fill="#fff"/><text x="473.5" y="307.5" font-size="21" text-anchor="middle" fill="#111213">V2</text>
+        <g id="lamps"><circle class="lamp" cx="451" cy="329" r="19" style="--c:#ff2d2d"/><circle class="lamp" cx="451" cy="371" r="19" style="--c:#ffd21f"/><circle class="lamp" cx="451" cy="414" r="19" style="--c:#22e06b"/></g>
       </svg>
       <p class="sending" id="sending">No class yet</p>
-      <p class="status" id="status" role="status">Click Bluetooth or USB cable</p>
+      <p class="status" id="status" role="status">Plug in EDU:BIT, then click the button</p>
       <div class="connect" id="connect">
-        <button class="gold" id="ble" type="button">Bluetooth</button>
-        <button class="gold" id="usb" type="button">USB cable</button>
+        <button class="gold" id="usb" type="button">Connect USB cable</button>
       </div>
       <button class="plain" id="disconnect" type="button" style="width:100%" hidden>Disconnect</button>
     </section>
 
-    <section class="panel code-panel" id="codePanel" aria-label="MakeCode code">
+    <section class="panel code-panel" id="codePanel" aria-label="Code for EDU:BIT">
       <div>
-        <h2>Code for your micro:bit <button class="help plain" data-tip="copy" type="button" aria-label="Help: micro:bit code">?</button></h2>
-        <ol id="codeSteps"></ol>
+        <h2>Code for EDU:BIT <button class="help plain" data-tip="open" type="button" aria-label="Help: code for EDU:BIT">?</button></h2>
         <p class="note" id="codeNote"></p>
+        <a id="openCode" class="btn gold big" data-project="none" data-name="EDU:BIT AI Camera" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open in MakeCode</a>
+        <p class="note">The EDU:BIT extension and blocks are already inside.</p>
       </div>
       <div>
-        <div class="code-top" id="codeTop">
-          <select id="mode" aria-label="Connection type for the code">
-            <option value="edubit">EDU:BIT, USB cable</option>
-            <option value="ble">micro:bit only, Bluetooth</option>
-            <option value="usb">micro:bit only, USB cable</option>
-          </select>
-          <button class="gold" id="copy" type="button">Copy code</button>
-        </div>
-        <pre id="code" tabindex="0"></pre>
+        <ol id="codeSteps">
+          <li>Click <b>Open in MakeCode</b>.</li>
+          <li>Plug in EDU:BIT and click <b>Download</b>.</li>
+          <li>Close the MakeCode tab.</li>
+          <li>Come back here and click <b>Connect USB cable</b>.</li>
+        </ol>
+        <details>
+          <summary>MakeCode did not open the project? Copy the code</summary>
+          <p class="note">Create a new MakeCode project, add the <b>edubit</b> extension, then paste this in JavaScript.</p>
+          <button class="plain" id="copy" type="button">Copy code</button>
+          <pre id="code" tabindex="0"></pre>
+        </details>
       </div>
     </section>
+
+    <section class="panel wide" id="changePanel" aria-label="Change the blocks">
+      <div id="changeTop">
+        <h2>Make EDU:BIT do more <button class="help plain" data-tip="change" type="button" aria-label="Help: changing the blocks">?</button></h2>
+        <ol class="flow">
+          <li>Open your project in MakeCode.</li>
+          <li>Drag a new block under your class name.</li>
+          <li>Click Download again.</li>
+        </ol>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Play a sound</h3>
+          <img src="assets/block-sound.webp" width="508" height="144" loading="lazy" alt="Blocks: if className = Class 1, play a sound">
+          <ol>
+            <li>Use the Music Bit.</li>
+            <li>In <b>Music</b>, drag <b>play tone</b>.</li>
+            <li>Click the note to change it.</li>
+          </ol>
+          <a class="btn line" data-project="sound" data-name="EDU:BIT AI - Play a sound" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open this example</a>
+        </article>
+        <article class="card">
+          <h3>Move a servo</h3>
+          <img src="assets/block-servo.webp" width="431" height="144" loading="lazy" alt="Blocks: if className = Class 1, move a servo">
+          <ol>
+            <li>Plug the servo into <b>S1</b>.</li>
+            <li>In <b>Motors &amp; Servos</b>, drag <b>Set servo position</b>.</li>
+            <li>Change the angle, from 0 to 180.</li>
+          </ol>
+          <a class="btn line" data-project="servo" data-name="EDU:BIT AI - Move a servo" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open this example</a>
+        </article>
+        <article class="card">
+          <h3>Run a motor or fan</h3>
+          <img src="assets/block-motor.webp" width="431" height="144" loading="lazy" alt="Blocks: if className = Class 1, run a motor or fan">
+          <ol>
+            <li>Connect the motor to <b>M1</b>.</li>
+            <li>In <b>Motors &amp; Servos</b>, drag <b>Run motor</b>.</li>
+            <li>Add <b>Brake motor</b> under <b>else</b> to stop it.</li>
+          </ol>
+          <a class="btn line" data-project="motor" data-name="EDU:BIT AI - Run a motor or fan" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open this example</a>
+        </article>
+        <article class="card">
+          <h3>Light up the RGB Bit</h3>
+          <img src="assets/block-rgb.webp" width="431" height="144" loading="lazy" alt="Blocks: if className = Class 1, light up the rgb bit">
+          <ol>
+            <li>Use the RGB Bit.</li>
+            <li>In <b>RGB Bit</b>, drag <b>set all RGB pixels</b>.</li>
+            <li>Pick a different color for each class.</li>
+          </ol>
+          <a class="btn line" data-project="rgb" data-name="EDU:BIT AI - Light up the RGB Bit" href="https://makecode.microbit.org/" target="_blank" rel="noopener">Open this example</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel wide pdf" id="pdfPanel" aria-label="PDF guide">
+      <div>
+        <h2>Project guide (PDF)</h2>
+        <p class="note">Six EDU:BIT projects with pictures and block explanations.</p>
+        <a class="btn gold big" href="assets/edubit-ai-guide.pdf" target="_blank" rel="noopener">Open the PDF</a>
+        <p class="note">The code links in the PDF use Bluetooth. For this website, open an example above and add the same blocks.</p>
+      </div>
+      <ol>
+        <li><a href="assets/edubit-ai-guide.pdf#page=1" target="_blank" rel="noopener">Set up EDU:BIT and train a model</a></li>
+        <li><a href="assets/edubit-ai-guide.pdf#page=13" target="_blank" rel="noopener">Smart object sorting (servo)</a></li>
+        <li><a href="assets/edubit-ai-guide.pdf#page=18" target="_blank" rel="noopener">Face recognition door (servo, sound)</a></li>
+        <li><a href="assets/edubit-ai-guide.pdf#page=23" target="_blank" rel="noopener">Gesture controlled fan (motor)</a></li>
+        <li><a href="assets/edubit-ai-guide.pdf#page=27" target="_blank" rel="noopener">Color controlled motor</a></li>
+        <li><a href="assets/edubit-ai-guide.pdf#page=31" target="_blank" rel="noopener">Object counter</a></li>
+      </ol>
+    </section>
   </main>
+  <footer>
+    <p>Image models are trained with <a href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener">Teachable Machine</a>, a free tool by Google. EDU:BIT is made by <a href="https://my.cytron.io/p-edubit-training-and-project-kit-for-microbit" target="_blank" rel="noopener">Cytron Technologies</a> and works with the micro:bit.</p>
+    <p>This website is not an official product of Google or the Micro:bit Educational Foundation. Their names belong to their owners.</p>
+  </footer>
 </div>
 
 <div id="tip" role="dialog" aria-labelledby="tipTitle" hidden>
@@ -212,13 +289,13 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
 
 <dialog id="dialog" aria-labelledby="dialogTitle">
   <form id="linkForm">
-    <h2 id="dialogTitle">Paste your Teachable Machine model link</h2>
+    <h2 id="dialogTitle">Paste your model link</h2>
     <input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" aria-labelledby="dialogTitle" placeholder="https://teachablemachine.withgoogle.com/models/...">
     <p class="error" id="error" role="alert" hidden></p>
     <details>
       <summary>Where do I get the link?</summary>
       <ol class="steps">
-        <li>Open <a href="https://teachablemachine.withgoogle.com/train" target="_blank" rel="noopener">Teachable Machine</a>, choose Image Project and train your model.</li>
+        <li>Open <a href="https://teachablemachine.withgoogle.com/train" target="_blank" rel="noopener">Teachable Machine by Google</a>, choose Image Project and train your model.</li>
         <li>Click Export Model, choose Tensorflow.js, then Upload my model.</li>
         <li>Copy the link you are given.</li>
       </ol>
@@ -230,15 +307,14 @@ pre { margin: 0; background: var(--ink); color: #dff0eb; border-radius: 12px; pa
   </form>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/lzma@2.3.2/src/lzma_worker-min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8.5/dist/teachablemachine-image.min.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const HOLD_MS = 250;      // a class must hold this long before it is sent
-const MAX_NAME = 18;      // fits the micro:bit V1 Bluetooth buffer
+const MAX_NAME = 18;      // short enough for the micro:bit V1 serial buffer
 const NONE = 'none';
-const UART = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
-const UART_CHARS = ['6e400002-b5a3-f393-e0a9-e50e24dcca9e', '6e400003-b5a3-f393-e0a9-e50e24dcca9e'];
 const ICONS = [
   ['Heart', '0101011111111110111000100'], ['Happy', '0000001010000001000101110'],
   ['Diamond', '0010001010100010101000100'], ['Square', '1111110001100011000111111'],
@@ -288,7 +364,7 @@ function setLoading(on) {
 async function openModel(text) {
   showError('');
   const id = parseId(text);
-  if (!id) return showError('This is not a Teachable Machine model link. Example: https://teachablemachine.withgoogle.com/models/abc123/');
+  if (!id) return showError('This is not a model link. Example: https://teachablemachine.withgoogle.com/models/abc123/');
   if (!window.tf || !window.tmImage) return showError('The AI components could not load. Check your internet connection, then reload the page.');
   setLoading(true);
   try {
@@ -296,14 +372,14 @@ async function openModel(text) {
     // 'reload' refreshes the browser cache, so a re-uploaded model is used right away
     const get = file => fetch(base + file, { cache: 'reload' });
     const res = await get('metadata.json').catch(() => null);
-    if (!res) throw new Error('Could not reach Teachable Machine. Check your internet connection.');
+    if (!res) throw new Error('Could not reach the model website. Check your internet connection.');
     const meta = res.ok ? await res.json().catch(() => null) : null;
     if (!meta) throw new Error('Model not found. Make sure the model is uploaded and you copied the whole link.');
     if (meta.packageName && !meta.packageName.includes('image'))
       throw new Error('This model is not an Image Project. Audio and pose models are not supported yet.');
     await Promise.all(['model.json', 'weights.bin'].map(f => get(f).then(x => x.arrayBuffer()).catch(() => {})));
     const next = await tmImage.load(base + 'model.json', base + 'metadata.json')
-      .catch(e => { console.error(e); throw new Error('The model files could not be opened. Try uploading the model again in Teachable Machine.'); });
+      .catch(e => { console.error(e); throw new Error('The model files could not be opened. Try uploading the model again.'); });
     await startCamera();
     model = next; modelId = id;
     codes = makeCodes(model.getClassLabels());
@@ -396,6 +472,7 @@ const HAPPY = '0000001010000001000101110', SAD = '0000001010000000111010001';
 function drawBoard() {
   const i = codes.indexOf(want);
   drawLeds(!link ? SAD : i < 0 ? HAPPY : ICONS[i % ICONS.length][1]);
+  [...$('lamps').children].forEach((el, n) => el.classList.toggle('on', !!link && i >= 0 && (i > 2 || n === i)));
 }
 function drawLeds(bits) { [...$('leds').children].forEach((el, i) => el.classList.toggle('on', bits[i] === '1')); }
 
@@ -418,7 +495,7 @@ async function pump() {
 
 function setStatus(text, bad = false) { $('status').textContent = text; $('status').classList.toggle('bad', bad); }
 function showLink() {
-  $('linkText').textContent = link ? 'micro:bit connected' : 'micro:bit not connected';
+  $('linkText').textContent = link ? 'EDU:BIT connected' : 'EDU:BIT not connected';
   $('linkTitle').classList.toggle('on', !!link);
   $('linkMouth').setAttribute('d', link ? 'M10 20q7 8 14 0' : 'M10 25q7-7 14 0');
   drawBoard();
@@ -436,52 +513,12 @@ function dropLink(text, bad = true) {
   Promise.resolve(old?.close()).catch(() => {});
 }
 
-async function connectBle() {
-  if (!navigator.bluetooth) return setStatus('This browser does not support Bluetooth. Use Chrome or Edge; on iPhone, use the Bluefy app.', true);
-  let device;
-  try {
-    device = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: 'BBC micro:bit' }], optionalServices: [UART] });
-  } catch (e) {
-    return setStatus(e.name === 'NotFoundError' ? 'No micro:bit selected.' : 'Bluetooth could not start. Make sure Bluetooth is turned on.', e.name !== 'NotFoundError');
-  }
-  setStatus('Connecting...'); $('ble').disabled = $('usb').disabled = true;
-  try {
-    const gatt = await device.gatt.connect();
-    const service = await gatt.getPrimaryService(UART);
-    // Pick the writable characteristic; micro:bit RX/TX order differs from Nordic
-    let rx = null;
-    for (const id of UART_CHARS) {
-      const c = await service.getCharacteristic(id).catch(() => null);
-      if (c && (c.properties.write || c.properties.writeWithoutResponse)) rx = c;
-    }
-    if (!rx) throw new DOMException('UART RX missing', 'NotFoundError');
-    const me = {
-      async write(bytes) {
-        for (let i = 0; i < bytes.length; i += 20) {
-          const part = bytes.slice(i, i + 20);
-          if (rx.properties.write && rx.writeValueWithResponse) await rx.writeValueWithResponse(part);
-          else if (rx.properties.writeWithoutResponse && rx.writeValueWithoutResponse) await rx.writeValueWithoutResponse(part);
-          else await rx.writeValue(part);
-        }
-      },
-      close() { if (device.gatt.connected) device.gatt.disconnect(); },
-    };
-    device.addEventListener('gattserverdisconnected', () => { if (link === me) dropLink('Connection lost. Please reconnect.'); }, { once: true });
-    useLink(me, 'Connected over Bluetooth: ' + device.name);
-  } catch (e) {
-    console.error(e);
-    if (device.gatt.connected) device.gatt.disconnect();
-    setStatus(e.name === 'NotFoundError' ? 'The micro:bit does not have the Bluetooth code yet. Download the code below to it first.'
-      : 'Could not connect. Press the reset button on the micro:bit and try again.', true);
-  } finally { $('ble').disabled = $('usb').disabled = false; }
-}
-
 async function connectUsb() {
   if (!navigator.serial) return setStatus('This browser does not support USB. Use Chrome or Edge on a computer.', true);
   let port;
   try {
     port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x0d28 }] });
-  } catch { return setStatus('No micro:bit selected.'); }
+  } catch { return setStatus('No EDU:BIT selected.'); }
   try {
     await port.open({ baudRate: 115200 });
     const writer = port.writable.getWriter();
@@ -503,47 +540,80 @@ async function connectUsb() {
   }
 }
 
-/* ---------- MakeCode code ---------- */
-const led = (color, state) => `        edubitTrafficLightBit.setLed(LedColor.${color}, edubitTrafficLightBit.digitalStatePicker(DigitalIoState.${state}))\n`;
-function makeCode(mode) {
-  const ble = mode === 'ble', edubit = mode === 'edubit';
-  const ns = ble ? 'bluetooth' : 'serial';
-  const read = ble ? 'bluetooth.uartReadUntil' : 'serial.readUntil';
-  const event = ble ? 'onUartDataReceived' : 'onDataReceived';
-  const lights = i => edubit ? led('All', 'Off') + led(['Red', 'Yellow', 'Green'][i] || 'All', 'On') : '';
-  const cases = codes.map((c, i) =>
-    `${i ? ' else if' : '    if'} (className == ${JSON.stringify(c)}) {\n${lights(i)}        basic.showIcon(IconNames.${ICONS[i % ICONS.length][0]})\n    }`).join('');
-  const start = ble
-    ? `bluetooth.onBluetoothConnected(function () {\n    basic.showIcon(IconNames.Yes)\n})\nbluetooth.onBluetoothDisconnected(function () {\n    basic.showIcon(IconNames.No)\n})\n`
-    : '';
-  const init = ble ? 'bluetooth.startUartService()' : 'serial.redirectToUSB()';
-  return `${start}${ns}.${event}(serial.delimiters(Delimiters.NewLine), function () {
-    className = ${read}(serial.delimiters(Delimiters.NewLine))
+/* ---------- MakeCode project ---------- */
+const EXTENSION = 'github:CytronTechnologies/pxt-edubit#v1.15.0';
+// Each block: [JavaScript, block type, block fields]
+const field = (name, value) => `<field name="${name}">${value}</field>`;
+const slider = (name, value, max) => `<value name="${name}"><shadow type="math_number_minmax"><mutation min="0" max="${max}" precision="0"></mutation>${field('SLIDER', value)}</shadow></value>`;
+const B = {
+  led: (color, state) => [`edubitTrafficLightBit.setLed(LedColor.${color}, edubitTrafficLightBit.digitalStatePicker(DigitalIoState.${state}))`, 'edubit_set_led',
+    `${field('color', 'LedColor.' + color)}<value name="state"><shadow type="edubit_digital_state_picker">${field('state', 'DigitalIoState.' + state)}</shadow></value>`],
+  icon: name => [`basic.showIcon(IconNames.${name})`, 'basic_show_icon', field('i', 'IconNames.' + name)],
+  clear: () => ['basic.clearScreen()', 'device_clear_display', ''],
+  tone: hz => [`music.play(music.tonePlayable(${hz}, music.beat(BeatFraction.Whole)), music.PlaybackMode.InBackground)`, 'music_playable_play',
+    `${field('playbackMode', 'music.PlaybackMode.InBackground')}<value name="toPlay"><shadow type="music_string_playable"></shadow><block type="music_tone_playable"><value name="note"><shadow type="device_note">${field('name', hz)}</shadow></value><value name="duration"><shadow type="device_beat">${field('fraction', 'BeatFraction.Whole')}</shadow></value></block></value>`],
+  servo: deg => [`edubitMotors.setServoPosition(ServoChannel.S1, ${deg})`, 'edubit_set_servo_position', field('servo', 'ServoChannel.S1') + slider('position', deg, 180)],
+  motor: speed => [`edubitMotors.runMotor(MotorChannel.M1, MotorDirection.Forward, ${speed})`, 'edubit_run_motor',
+    field('motor', 'MotorChannel.M1') + field('direction', 'MotorDirection.Forward') + slider('speed', speed, 255)],
+  brake: () => ['edubitMotors.brakeMotor(MotorChannel.M1)', 'edubit_brake_motor', field('motor', 'MotorChannel.M1')],
+  rgb: color => [`edubitRgbBit.showColor(edubitRgbBit.colors(RgbColors.${color}))`, 'edubit_show_color',
+    `<value name="color"><shadow type="colorNumberPicker">${field('value', '0xff0000')}</shadow><block type="edubit_colors">${field('color', 'RgbColors.' + color)}</block></value>`],
+  rgbOff: () => ['edubitRgbBit.clear()', 'edubit_clear_pixels', ''],
+};
+// What each example adds: on(i) for class number i, off for no class
+const EXTRAS = {
+  none: { on: () => [], off: [] },
+  sound: { on: i => [B.tone([523, 392, 659, 330][i % 4])], off: [] },
+  servo: { on: i => [B.servo(i ? 0 : 90)], off: [B.servo(0)] },
+  motor: { on: i => [i ? B.brake() : B.motor(128)], off: [B.brake()] },
+  rgb: { on: i => [B.rgb(['Red', 'Yellow', 'Green', 'Blue'][i % 4])], off: [B.rgbOff()] },
+};
+function program(extra) {
+  const e = EXTRAS[extra];
+  return {
+    cases: codes.map((_, i) => [B.led('All', 'Off'), B.led(['Red', 'Yellow', 'Green'][i] || 'All', 'On'), ...e.on(i), B.icon(ICONS[i % ICONS.length][0])]),
+    other: [B.led('All', 'Off'), ...e.off, B.clear()],
+  };
+}
+function makeCode(extra = 'none') {
+  const p = program(extra), lines = list => list.map(b => `        ${b[0]}\n`).join('');
+  const cases = p.cases.map((list, i) => `${i ? ' else if' : '    if'} (className == ${JSON.stringify(codes[i])}) {\n${lines(list)}    }`).join('');
+  return `serial.onDataReceived(serial.delimiters(Delimiters.NewLine), function () {
+    className = serial.readUntil(serial.delimiters(Delimiters.NewLine))
 ${cases} else {
-${edubit ? led('All', 'Off') : ''}        basic.clearScreen()
-    }
+${lines(p.other)}    }
 })
 let className = ""
-${init}
+serial.redirectToUSB()
 `;
 }
+function makeBlocks(extra) {
+  const p = program(extra);
+  const esc = t => t.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const chain = list => list.reduceRight((next, [, type, inner]) => `<block type="${type}">${inner}${next && `<next>${next}</next>`}</block>`, '');
+  const variable = field('VAR', 'className').replace('>', ' id="className">');
+  const line = `<shadow type="serial_delimiter_conv">${field('del', 'Delimiters.NewLine')}</shadow>`;
+  const zero = `<shadow type="math_number">${field('NUM', 0)}</shadow>`;
+  const cases = p.cases.map((list, i) => `<value name="IF${i}"><shadow type="logic_boolean">${field('BOOL', 'TRUE')}</shadow><block type="logic_compare">${field('OP', 'EQ')}<value name="A">${zero}<block type="variables_get">${variable}</block></value><value name="B">${zero}<block type="text">${field('TEXT', esc(codes[i]))}</block></value></block></value><statement name="DO${i}">${chain(list)}</statement>`).join('');
+  return `<xml xmlns="https://developers.google.com/blockly/xml"><variables><variable id="className">className</variable></variables><block type="pxt-on-start" x="20" y="20"><statement name="HANDLER"><block type="serial_redirect_to_usb"></block></statement></block><block type="serial_on_data_received" x="290" y="20"><value name="delimiters">${line}</value><statement name="HANDLER"><block type="variables_set">${variable}<value name="VALUE">${zero}<block type="serial_read_until"><value name="delimiter">${line}</value></block></value><next><block type="controls_if"><mutation${codes.length > 1 ? ` elseif="${codes.length - 1}"` : ''} else="1"></mutation>${cases}<statement name="ELSE">${chain(p.other)}</statement></block></next></block></statement></block></xml>`;
+}
+// A MakeCode link that already holds the whole project: extension, blocks and class names
+function projectLink(extra, name) {
+  try {
+    const source = {
+      'main.blocks': makeBlocks(extra), 'main.ts': makeCode(extra), 'README.md': '',
+      'pxt.json': JSON.stringify({ name, description: '', dependencies: { core: '*', microphone: '*', edubit: EXTENSION },
+        files: ['main.blocks', 'main.ts', 'README.md'], preferredEditor: 'blocksprj' }),
+    };
+    const file = JSON.stringify({ meta: { cloudId: 'pxt/microbit', editor: 'blocksprj', name }, source: JSON.stringify(source) });
+    return 'https://makecode.microbit.org/#project:' + btoa(LZMA.compress(file, 1).map(b => String.fromCharCode(b & 255)).join(''));
+  } catch (e) { console.error(e); return 'https://makecode.microbit.org/'; }
+}
 function renderCode() {
-  const mode = $('mode').value;
-  $('code').textContent = makeCode(mode);
-  const steps = [
-    'Open <a href="https://makecode.microbit.org/" target="_blank" rel="noopener">MakeCode</a> and create a new project.',
-    ...(mode === 'edubit' ? ['In Extensions, search for <b>edubit</b> and add it.'] : []),
-    ...(mode === 'ble' ? ['In Extensions, add <b>bluetooth</b>. Agree if asked to remove radio.',
-      'In Project Settings, choose <b>No Pairing Required</b>.'] : []),
-    'Switch to JavaScript, delete the old code, paste this code, then go back to Blocks.',
-    mode === 'ble'
-      ? 'Download it to the micro:bit, then click Bluetooth on this page.'
-      : 'Download it to the micro:bit, close the MakeCode tab, then click USB cable on this page.',
-  ];
-  $('codeSteps').innerHTML = steps.map(s => `<li>${s}</li>`).join('');
-  $('codeNote').textContent = model
-    ? 'This code already uses the class names from your model. Add motors, servos or sounds to suit your project.'
-    : 'This is only an example. The class names update after you open a model.';
+  $('code').textContent = makeCode();
+  document.querySelectorAll('[data-project]').forEach(a => { a.href = projectLink(a.dataset.project, a.dataset.name); });
+  $('codeNote').textContent = model ? 'Your class names are already in the project: ' + codes.join(', ') + '.'
+    : 'Open your model first, so your class names are put in the project.';
 }
 
 async function copy(text, button) {
@@ -557,7 +627,7 @@ async function copy(text, button) {
 /* ---------- Guide pop-ups ---------- */
 const TIPS = [
   { id: 'train', at: 'setup', title: 'Train a model',
-    text: 'Make one in <a href="https://teachablemachine.withgoogle.com/train" target="_blank" rel="noopener">Teachable Machine</a> (Image Project).',
+    text: 'Make one in <a href="https://teachablemachine.withgoogle.com/train" target="_blank" rel="noopener">Teachable Machine by Google</a> (Image Project).',
     teacher: 'Add a class for the empty background.' },
   { id: 'start', at: 'setup', title: 'Open your model',
     text: 'Click Start and paste your model link.' },
@@ -567,15 +637,18 @@ const TIPS = [
   { id: 'threshold', at: 'slider', live: true, title: 'How sure must the AI be?',
     text: 'Below this level, nothing is detected.',
     teacher: '80% is a good start.' },
-  { id: 'copy', at: 'codeTop', title: 'Copy the code',
-    text: 'Choose your board, then click Copy code.' },
-  { id: 'steps', at: 'codeSteps', title: 'Put it on the micro:bit',
-    text: 'Follow these steps in MakeCode.' },
+  { id: 'open', at: 'openCode', title: 'Get the code',
+    text: 'Click here. The project opens in MakeCode with everything inside.',
+    teacher: 'Open the model first, so the class names match.' },
+  { id: 'steps', at: 'codeSteps', title: 'Put it on EDU:BIT',
+    text: 'Click Download in MakeCode, then close that tab.' },
   { id: 'connect', at: 'connect', title: 'Connect',
-    text: 'Click USB cable or Bluetooth, then pick your micro:bit. Red sad face: not connected. Green happy face: connected.',
+    text: 'Click here and choose <b>BBC micro:bit CMSIS-DAP</b>. A green happy face means connected.',
     teacher: 'Turn on the EDU:BIT power switch.' },
   { id: 'face', at: 'face', title: 'Try it',
-    text: 'Show an object. The icon here is an example. Your micro:bit shows the icon in your code.' },
+    text: 'Show an object. The picture is an example. The real EDU:BIT follows your blocks.' },
+  { id: 'change', at: 'changeTop', title: 'Make it do more',
+    text: 'Add sounds, servos, motors or colors. Pick an example below.' },
 ];
 let tipAt = 0;
 const isShown = el => el.getClientRects().length > 0;
@@ -643,17 +716,8 @@ new ResizeObserver(() => placeTip(false)).observe(document.body);
 addEventListener('resize', () => placeTip(false));
 
 /* ---------- Start ---------- */
-$('leds').innerHTML = [138, 178, 218, 258, 298].map(y => [177, 217, 257, 298, 338]
-  .map(x => `<rect class="led" x="${x - 5}" y="${y - 9}" width="10" height="18" rx="2"/>`).join('')).join('');
-// Edge connector: 5 rings and 20 strips, in the order of the official pinout
-// 3 (0) 4 5 6 7 (1) 8 9 10 11 12 (2) 13 14 15 16 3V (3V) 3V 19 20 GND (GND) GND
-const RINGS = [[40.5, '0'], [143, '1'], [257, '2'], [372, '3V'], [473.5, 'GND']], STRIPS = [1, 4, 5, 5, 4, 1];
-$('edge').innerHTML = STRIPS.map((n, i) => {
-  const from = i ? RINGS[i - 1][0] + 24.5 : 0, to = i < 5 ? RINGS[i][0] - 24.5 : 516, w = (to - from) / n;
-  return Array.from({ length: n }, (_, k) => `<rect x="${from + k * w + 0.9}" y="368" width="${w - 1.8}" height="52" fill="#d9a92c"/>`).join('');
-}).join('') + RINGS.map(([x, name]) => `<path d="M${x - 23.5} 420v-68a23.5 23.5 0 0 1 47 0v68z" fill="#edb93f"/>
-  <circle cx="${x}" cy="352" r="18.5" fill="var(--board)"/><rect x="${x - 18}" y="412" width="36" height="16" rx="7" fill="var(--board)"/>
-  <text x="${x}" y="399" font-size="${name === 'GND' ? 18 : 20}" text-anchor="middle" fill="#17191a">${name}</text>`).join('');
+$('leds').innerHTML = [58.5, 73.5, 88, 102.5, 117.5].map(y => [339, 353.8, 368.5, 383, 398]
+  .map(x => `<rect class="led" x="${x - 2}" y="${y - 4.5}" width="4" height="9" rx="1"/>`).join('')).join('');
 drawBoard();
 renderCode();
 
@@ -663,10 +727,8 @@ $('linkForm').onsubmit = e => { e.preventDefault(); openModel($('url').value); }
 $('cancel').onclick = () => $('dialog').close();
 $('dialog').oncancel = e => { if (loading) e.preventDefault(); };
 $('threshold').oninput = e => { $('thresholdOut').textContent = e.target.value + '%'; };
-$('mode').onchange = renderCode;
 $('copy').onclick = e => copy($('code').textContent, e.target);
 $('share').onclick = e => copy(location.href, e.target);
-$('ble').onclick = connectBle;
 $('usb').onclick = connectUsb;
 $('disconnect').onclick = async () => { dropLink('Disconnected', false); };
 function backToSetup() {
