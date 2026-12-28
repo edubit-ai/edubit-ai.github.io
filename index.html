@@ -90,6 +90,14 @@ input[type=range] { width: 100%; accent-color: var(--board); min-height: 30px; }
 .led { fill: #454d4e; }
 .led.on { fill: #ff4b3b; filter: drop-shadow(0 0 7px #ff2020) drop-shadow(0 0 12px #ff2020); }
 .lamp { fill: rgb(20 10 10 / .45); }
+.pow { --c: #ff5a3c; fill: var(--c); opacity: 0; }
+.powered .pow { opacity: 1; filter: drop-shadow(0 0 8px var(--c)); transition: opacity .3s; }
+@media (prefers-reduced-motion: no-preference) {
+  .powered .lamp { animation: hello .45s both; }
+  .powered .lamp:nth-child(2) { animation-delay: .35s; }
+  .powered .lamp:nth-child(3) { animation-delay: .7s; }
+}
+@keyframes hello { 40% { fill: var(--c); filter: drop-shadow(0 0 24px var(--c)); } }
 .lamp.on { fill: color-mix(in srgb, var(--c) 45%, transparent); stroke: #fff; stroke-width: 6; filter: drop-shadow(0 0 16px var(--c)) drop-shadow(0 0 32px var(--c)); }
 .sending { text-align: center; font-size: 1.5rem; font-weight: 700; min-height: 2.3rem; overflow-wrap: anywhere; }
 .status { text-align: center; color: #b9d3cc; margin-bottom: 18px; }
@@ -165,6 +173,7 @@ footer { margin-top: 28px; color: var(--soft); font-size: .9rem; display: grid; 
       <svg class="kit" id="face" viewBox="0 0 1500 1186" role="img" aria-label="EDU:BIT kit">
         <image href="assets/edubit-board.webp" width="1500" height="1186"/>
         <g id="leds"></g>
+        <g id="power"><circle class="pow" cx="375" cy="73" r="13" style="--c:#2bf07c"/><circle class="pow" cx="97" cy="490" r="9"/><circle class="pow" cx="67" cy="497" r="9"/><circle class="pow" cx="127" cy="497" r="9"/><circle class="pow" cx="56" cy="522" r="9"/><circle class="pow" cx="139" cy="522" r="9"/><circle class="pow" cx="60" cy="553" r="9"/><circle class="pow" cx="135" cy="553" r="9"/><circle class="pow" cx="314.5" cy="490" r="9"/><circle class="pow" cx="284.5" cy="497" r="9"/><circle class="pow" cx="344.5" cy="497" r="9"/><circle class="pow" cx="273.5" cy="522" r="9"/><circle class="pow" cx="356.5" cy="522" r="9"/><circle class="pow" cx="277.5" cy="553" r="9"/><circle class="pow" cx="352.5" cy="553" r="9"/><circle class="pow" cx="532" cy="490" r="9"/><circle class="pow" cx="502" cy="497" r="9"/><circle class="pow" cx="562" cy="497" r="9"/><circle class="pow" cx="491" cy="522" r="9"/><circle class="pow" cx="574" cy="522" r="9"/><circle class="pow" cx="495" cy="553" r="9"/><circle class="pow" cx="570" cy="553" r="9"/><circle class="pow" cx="717" cy="559" r="9"/><circle class="pow" cx="780" cy="559" r="9"/><circle class="pow" cx="967" cy="559" r="9"/><circle class="pow" cx="1124" cy="559" r="9"/><circle class="pow" cx="1185" cy="559" r="9"/><circle class="pow" cx="1246" cy="559" r="9"/><circle class="pow" cx="1370" cy="559" r="9"/><circle class="pow" cx="1433" cy="559" r="9"/></g>
         <g id="lamps"><circle class="lamp" cx="1186" cy="866" r="51" style="--c:#ff2d2d"/><circle class="lamp" cx="1186" cy="971" r="51" style="--c:#ffd21f"/><circle class="lamp" cx="1186" cy="1077" r="51" style="--c:#22e06b"/></g>
       </svg>
       <p class="sending" id="sending">No class yet</p>
@@ -476,11 +485,12 @@ function setClass(name) {
   drawBoard();
   pump();
 }
-// Not connected: sad face. Connected: the icon of the class, or a happy face while there is none
-const HAPPY = '0000001010000001000101110', SAD = '0000001010000000111010001';
+// Not connected: all lights off. Connected: the icon of the class, or a happy face while there is none
+const HAPPY = '0000001010000001000101110';
 function drawBoard() {
   const i = codes.indexOf(want);
-  drawLeds(!link ? SAD : i < 0 ? HAPPY : ICONS[i % ICONS.length][1]);
+  $('face').classList.toggle('powered', !!link);
+  drawLeds(!link ? '' : i < 0 ? HAPPY : ICONS[i % ICONS.length][1]);
   [...$('lamps').children].forEach((el, n) => el.classList.toggle('on', !!link && i >= 0 && (i > 2 || n === i)));
 }
 function drawLeds(bits) { [...$('leds').children].forEach((el, i) => el.classList.toggle('on', bits[i] === '1')); }
