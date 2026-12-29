@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EDU:BIT AI Camera</title>
 <meta name="description" content="Show an object to the camera and make EDU:BIT react. For the Cytron EDU:BIT kit, over USB.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5'><rect width='5' height='5' fill='%230d3b36'/><path d='M1 0h1v1H1zM3 0h1v1H3zM0 1h5v2H0zM1 3h3v1H1zM2 4h1v1H2z' fill='%23ff4d5e'/></svg>">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
@@ -31,9 +31,12 @@ a { color: inherit; text-underline-offset: 3px; }
 .plain:hover:enabled { background: rgb(127 160 150 / .2); }
 
 .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 20px 56px; }
-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; margin-bottom: 20px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-bottom: 20px; }
+.logo { display: block; width: auto; height: 60px; }
+header #guideOpen { margin-left: auto; }
 h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em; }
 header p { color: var(--soft); }
+@media (max-width: 600px) { header h1, header p { order: 2; flex-basis: 100%; } }
 main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .panel { background: var(--paper); border-radius: 18px; padding: 24px; min-width: 0; }
 
@@ -159,6 +162,7 @@ details .btn { margin: 10px 0; }
 <body>
 <div class="wrap">
   <header>
+    <img class="logo" src="assets/cytron-education.webp" width="520" height="150" alt="Cytron Education">
     <h1>EDU:BIT AI Camera</h1>
     <p>Show an object to the camera. EDU:BIT reacts.</p>
     <button class="plain" id="guideOpen" type="button">Guide</button>
