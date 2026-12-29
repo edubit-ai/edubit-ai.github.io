@@ -31,12 +31,19 @@ a { color: inherit; text-underline-offset: 3px; }
 .plain:hover:enabled { background: rgb(127 160 150 / .2); }
 
 .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 20px 56px; }
-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-bottom: 20px; }
+header { background: #fff; border-bottom: 1px solid var(--line); }
+.bar { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; gap: 20px; }
 .logo { display: block; width: 150px; height: auto; }
-header #guideOpen { margin-left: auto; }
-h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: -.01em; }
-header p { color: var(--soft); flex: 1 1 200px; }
-@media (max-width: 600px) { header h1, header p { order: 2; flex-basis: 100%; } }
+.brand { flex: 1; min-width: 0; padding-left: 20px; border-left: 1.5px solid var(--line); }
+h1 { font-size: 1.35rem; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; }
+.brand p { color: var(--soft); font-size: .95rem; line-height: 1.4; }
+#guideOpen { flex: none; background: var(--board); color: #fff; }
+#guideOpen:hover { background: #17564f; }
+@media (max-width: 600px) {
+  .bar { flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; padding: 12px; }
+  .logo { width: 130px; }
+  .brand { order: 2; flex-basis: 100%; padding: 0; border: 0; }
+}
 main { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .panel { background: var(--paper); border-radius: 18px; padding: 24px; min-width: 0; }
 
@@ -162,15 +169,17 @@ details .btn { margin: 10px 0; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+<header>
+  <div class="bar">
     <a id="refresh" href="" title="Refresh the page"><img class="logo" src="assets/cytron-education.webp" width="520" height="150" alt="Cytron Education, refresh the page"></a>
-    <h1>EDU:BIT AI Camera</h1>
-    <p>Show an object to the camera. EDU:BIT reacts.</p>
-    <button class="plain" id="guideOpen" type="button">Guide</button>
-  </header>
-
-
+    <div class="brand">
+      <h1>EDU:BIT AI Camera</h1>
+      <p>Show an object to the camera. EDU:BIT reacts.</p>
+    </div>
+    <button id="guideOpen" type="button">Guide</button>
+  </div>
+</header>
+<div class="wrap">
   <main>
     <section class="panel" id="modelPanel" aria-label="Model">
       <button id="setup" type="button">
