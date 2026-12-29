@@ -89,6 +89,7 @@ details .steps { margin-top: 10px; }
 input[type=range] { width: 100%; accent-color: var(--board); min-height: 30px; }
 
 /* Board */
+.kit-note { margin: -6px 0 16px; text-align: center; font-size: .875rem; line-height: 1.45; color: #b9d3cc; }
 .board { background: var(--board); color: #eef8f5; border-radius: 26px; padding: 24px; }
 .link-title { display: flex; align-items: center; gap: 10px; }
 .link-face { width: 34px; height: 34px; flex: none; fill: #ff4b4b; }
@@ -212,6 +213,7 @@ details .btn { margin: 10px 0; }
         <g id="power"><circle class="pow" cx="375" cy="73" r="13" style="--c:#2bf07c"/><circle class="pow rgb" cx="967" cy="871" r="19" style="--c:#19e86a"/><circle class="pow rgb" cx="967" cy="944" r="19" style="--c:#19e86a"/><circle class="pow rgb" cx="967" cy="1017" r="19" style="--c:#19e86a"/><circle class="pow rgb" cx="967" cy="1089" r="19" style="--c:#19e86a"/></g>
         <g id="lamps"><circle class="lamp" cx="1187" cy="865" r="49" style="--c:#ff2d2d"/><circle class="lamp" cx="1187" cy="970" r="49" style="--c:#ffd21f"/><circle class="lamp" cx="1187" cy="1076" r="49" style="--c:#22e06b"/></g>
       </svg>
+      <p class="kit-note">This picture only shows the connection, not real-time output. Look at your real EDU:BIT.</p>
       <p class="sending" id="sending">No class yet</p>
       <p class="status" id="status" role="status">Plug in EDU:BIT, then click the button</p>
       <div class="connect" id="connect">
@@ -724,7 +726,7 @@ const TIPS = [
     text: 'Click here and choose <b>BBC micro:bit CMSIS-DAP</b>. A green happy face means connected.',
     teacher: 'Turn on the EDU:BIT power switch.' },
   { id: 'face', at: 'face', title: 'Try it',
-    text: 'Show an object. The picture is an example. The real EDU:BIT follows your blocks.' },
+    text: 'Show an object, then look at your real EDU:BIT. The picture here only shows the connection.' },
   { id: 'change', at: 'changeTop', title: 'Try a project',
     text: 'Name your classes as shown. Open the project, build the blocks, then click Download.' },
 ];
