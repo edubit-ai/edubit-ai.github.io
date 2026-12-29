@@ -162,7 +162,7 @@ details .btn { margin: 10px 0; }
 <body>
 <div class="wrap">
   <header>
-    <img class="logo" src="assets/cytron-education.webp" width="520" height="150" alt="Cytron Education">
+    <a id="refresh" href="" title="Refresh the page"><img class="logo" src="assets/cytron-education.webp" width="520" height="150" alt="Cytron Education, refresh the page"></a>
     <h1>EDU:BIT AI Camera</h1>
     <p>Show an object to the camera. EDU:BIT reacts.</p>
     <button class="plain" id="guideOpen" type="button">Guide</button>
@@ -757,6 +757,7 @@ addEventListener('resize', () => placeTip(false));
 
 /* ---------- Start ---------- */
 document.querySelectorAll('.pow').forEach((el, i) => el.style.setProperty('--i', el.classList.contains('rgb') ? (i - 1) * 7 : i));
+$('refresh').onclick = e => { e.preventDefault(); location.reload(); };
 $('leds').innerHTML = [146, 186, 226, 266, 306].map(y => [889, 928, 967, 1006, 1045]
   .map(x => `<rect class="led" x="${x - 6}" y="${y - 12}" width="12" height="24" rx="3"/>`).join('')).join('');
 drawBoard();
