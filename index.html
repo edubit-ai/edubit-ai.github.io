@@ -242,18 +242,18 @@ details .btn { margin: 10px 0; }
         <p class="note">Open in MakeCode gives you <b>on start</b> and <b>serial on data received</b>. Build the other blocks yourself. The Cytron tutorials use Bluetooth, so start from the buttons here.</p>
       </div>
       <div class="cards">
-        <article class="card" data-classes='["REKA:BIT","MAKER PI RP2040","NOTHING"]'>
+        <article class="card" data-classes='["NOTHING"]' data-objects="2">
           <h3>Chapter 2: Smart Object Sorting System</h3>
           <img src="assets/project-sorting.webp" width="431" height="350" loading="lazy" alt="Blocks to build for the Smart Object Sorting System">
           <ol>
-            <li>Name your classes: <b>REKA:BIT</b>, <b>MAKER PI RP2040</b>, <b>NOTHING</b>.</li>
+            <li>Name two classes after your objects, like <b>Pen</b> and <b>Book</b>. Name the third class <b>NOTHING</b>.</li>
             <li>Plug a servo into <b>S1</b>.</li>
-            <li>Put the blocks above inside <b>serial on data received</b>.</li>
+            <li>Put the blocks above inside <b>serial on data received</b>. Change <b>REKA:BIT</b> to your class name.</li>
             <li>Do the same for each class.</li>
           </ol>
           <div class="about">
             <p><b>What it does:</b> The servo turns to a different side for each object, so the objects are sorted.</p>
-            <p><b>You need:</b> EDU:BIT, USB cable, laptop with camera, servo motor, two objects to sort (REKA:BIT and Maker Pi RP2040).</p>
+            <p><b>You need:</b> EDU:BIT, USB cable, laptop with camera, servo motor, any two objects you have.</p>
           </div>
           <p class="match" hidden></p>
           <div class="card-links">
@@ -310,7 +310,7 @@ details .btn { margin: 10px 0; }
           </ol>
           <div class="about">
             <p><b>What it does:</b> Green starts the motor. It keeps running until you show red.</p>
-            <p><b>You need:</b> EDU:BIT, USB cable, laptop with camera, DC motor, one green and one red object.</p>
+            <p><b>You need:</b> EDU:BIT, USB cable, laptop with camera, DC motor, any green object and any red object.</p>
           </div>
           <p class="match" hidden></p>
           <div class="card-links">
@@ -318,17 +318,17 @@ details .btn { margin: 10px 0; }
             <a class="btn line" href="https://my.cytron.io/tutorial/chapter-5-edubit-with-tm-color-controlled-light-system" target="_blank" rel="noopener">Tutorial</a>
           </div>
         </article>
-        <article class="card" data-classes='["REKA:BIT","MAKER PI RP2040"]'>
+        <article class="card" data-classes='[]' data-objects="2">
           <h3>Chapter 6: Object Counter Display</h3>
           <img src="assets/project-count.webp" width="431" height="288" loading="lazy" alt="Blocks to build for the Object Counter Display">
           <ol>
-            <li>Name your classes: <b>REKA:BIT</b>, <b>MAKER PI RP2040</b>.</li>
-            <li>Put the blocks above inside <b>serial on data received</b>.</li>
+            <li>Name your classes after your objects, like <b>Pen</b> and <b>Book</b>.</li>
+            <li>Put the blocks above inside <b>serial on data received</b>. Change <b>REKA:BIT</b> to your class name.</li>
             <li>Do the same for the other class, with its own count.</li>
           </ol>
           <div class="about">
             <p><b>What it does:</b> EDU:BIT counts each object it sees and shows the number.</p>
-            <p><b>You need:</b> EDU:BIT, USB cable, laptop with camera, two objects to count (REKA:BIT and Maker Pi RP2040).</p>
+            <p><b>You need:</b> EDU:BIT, USB cable, laptop with camera, any two objects you have.</p>
           </div>
           <p class="match" hidden></p>
           <div class="card-links">
@@ -662,7 +662,10 @@ function renderCode() {
   $('openCode').href = projectLink('EDU:BIT AI Camera');
   // Tell which projects fit the class names of the open model
   document.querySelectorAll('[data-classes]').forEach(card => {
-    const missing = JSON.parse(card.dataset.classes).filter(c => !codes.includes(c)), note = card.querySelector('.match');
+    const names = JSON.parse(card.dataset.classes), missing = names.filter(c => !codes.includes(c)), note = card.querySelector('.match');
+    // Some projects work with any objects, so only count those classes
+    const objects = +card.dataset.objects || 0;
+    if (codes.filter(c => !names.includes(c)).length < objects) missing.unshift(objects + ' object classes');
     note.hidden = !model;
     note.classList.toggle('ok', !missing.length);
     note.textContent = missing.length ? 'Your model does not have: ' + missing.join(', ') : 'Your model fits this project.';
