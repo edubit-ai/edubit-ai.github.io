@@ -166,7 +166,7 @@ details .btn { margin: 10px 0; }
 .match.ok { background: #d5f2e0; }
 .card h3 { margin: 0; font-size: 1.1rem; }
 .card img { width: auto; height: auto; max-width: min(100%, 360px); }
-.cards > article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.cards > article:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px); }
 .shop h2 { margin: 0; }
 .pack { display: flex; flex-direction: column; padding: 24px 28px; border: 2.5px solid var(--board); border-radius: 26px; background: #fff; box-shadow: 8px 8px 0 var(--board); color: var(--ink); text-decoration: none; transition: transform .15s, box-shadow .15s; }
 .pack:hover, .pack:focus-visible { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--board); }
@@ -182,6 +182,7 @@ details .btn { margin: 10px 0; }
 
 @media (max-width: 820px) {
   main, .code-panel, .cards { grid-template-columns: minmax(0, 1fr); }
+  .cards > article:last-child:nth-child(odd) { width: 100%; }
   .wrap { padding: 16px 12px 40px; }
   .panel { padding: 18px; }
   .target { outline-offset: 0; }
