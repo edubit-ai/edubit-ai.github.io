@@ -166,8 +166,18 @@ details .btn { margin: 10px 0; }
 .match.ok { background: #d5f2e0; }
 .card h3 { margin: 0; font-size: 1.1rem; }
 .card img { width: auto; height: auto; max-width: min(100%, 360px); }
-.buy { background: var(--board); border-color: var(--board); color: #eef8f5; justify-content: center; align-items: center; text-align: center; }
-.buy img { border-radius: 10px; }
+.cards > article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.shop h2 { margin: 0; }
+.pack { display: flex; flex-direction: column; padding: 24px 28px; border: 2.5px solid var(--board); border-radius: 26px; background: #fff; box-shadow: 8px 8px 0 var(--board); color: var(--ink); text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.pack:hover, .pack:focus-visible { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 var(--board); }
+.pack img { width: 100%; height: 240px; object-fit: contain; margin-bottom: 20px; }
+.pack h3 { margin: 0; font-size: 1.4rem; }
+.pack p { margin: 6px 0 20px; color: var(--soft); }
+.pack-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; margin-top: auto; }
+.pack-row b { font-size: 1.35rem; }
+.pack-go { color: #0b7568; font-weight: 700; }
+.shop .cards { gap: 28px; padding: 0 8px 8px 0; }
+.shop-note { margin: 18px 0 0; color: var(--soft); font-size: .9rem; }
 .note { color: var(--soft); font-size: .95rem; margin-top: 6px; }
 
 @media (max-width: 820px) {
@@ -359,13 +369,25 @@ details .btn { margin: 10px 0; }
             <a class="btn line" href="https://my.cytron.io/tutorial/chapter-6-edubit-with-tm-color-controlled-light-sy" target="_blank" rel="noopener">Tutorial</a>
           </div>
         </article>
-        <aside class="card buy" aria-label="Buy EDU:BIT">
-          <img src="assets/edubit-3d.webp" width="1500" height="1186" loading="lazy" alt="EDU:BIT Training and Project Kit">
-          <h3>Don't have an EDU:BIT?</h3>
-          <p>Get the EDU:BIT Training &amp; Project Kit for micro:bit from Cytron.</p>
-          <a class="btn gold" href="https://my.cytron.io/p-edubit-training-and-project-kits-for-microbit" target="_blank" rel="noopener">Buy EDU:BIT</a>
-        </aside>
       </div>
+    </section>
+    <section class="shop wide" id="buy" aria-labelledby="buyTitle">
+      <h2 id="buyTitle">Don't have an EDU:BIT?</h2>
+      <div class="cards">
+        <a class="pack" href="https://my.cytron.io/p-edubit-training-and-project-kit-without-microbit" target="_blank" rel="noopener">
+          <img src="assets/edubit-no-microbit.webp" width="900" height="711" loading="lazy" alt="EDU:BIT without micro:bit">
+          <h3>EDU:BIT only</h3>
+          <p>EDU:BIT and USB cable. Bring your own micro:bit.</p>
+          <span class="pack-row"><b>RM163.80</b><span class="pack-go">View pack &rarr;</span></span>
+        </a>
+        <a class="pack" href="https://my.cytron.io/p-edubit-training-and-project-kit-for-microbit" target="_blank" rel="noopener">
+          <img src="assets/edubit-3d.webp" width="1500" height="1186" loading="lazy" alt="EDU:BIT with micro:bit V2">
+          <h3>With micro:bit</h3>
+          <p>EDU:BIT, micro:bit V2 and USB cable.</p>
+          <span class="pack-row"><b>RM240.45</b><span class="pack-go">View pack &rarr;</span></span>
+        </a>
+      </div>
+      <p class="shop-note">Prices can change. Check the Cytron shop for the latest price.</p>
     </section>
   </main>
 </div>
