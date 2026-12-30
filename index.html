@@ -120,7 +120,6 @@ input[type=range] { width: 100%; accent-color: var(--board); min-height: 30px; }
   45%, 59% { --c: #1fd8ff; } 60%, 74% { --c: #3b5bff; } 75%, 99% { --c: #d83bff; }
 }
 @keyframes chase { 34%, 99% { fill: rgb(20 10 10 / .45); stroke: none; filter: none; } 0%, 33% { fill: var(--c); } }
-.powered .lamp.on { fill: color-mix(in srgb, var(--c) 45%, transparent); stroke: #fff; stroke-width: 8; filter: drop-shadow(0 0 20px var(--c)) drop-shadow(0 0 40px var(--c)); }
 .sending { text-align: center; font-size: 1.5rem; font-weight: 700; min-height: 2.3rem; overflow-wrap: anywhere; }
 .status { text-align: center; color: #b9d3cc; margin-bottom: 18px; }
 .status.bad { color: #ffc2c8; }
@@ -561,11 +560,10 @@ function setClass(name) {
 }
 // Not connected: sad face, all other lights off. Connected: the icon of the class, or a happy face while there is none
 const HAPPY = '0000001010000001000101110', SAD = '0000001010000000111010001';
+// The picture only shows the connection, so it does not follow the class
 function drawBoard() {
-  const i = codes.indexOf(want);
   $('face').classList.toggle('powered', !!link);
-  drawLeds(!link ? SAD : i < 0 ? HAPPY : ICONS[i % ICONS.length][1]);
-  [...$('lamps').children].forEach((el, n) => el.classList.toggle('on', !!link && i >= 0 && (i > 2 || n === i)));
+  drawLeds(link ? HAPPY : SAD);
 }
 function drawLeds(bits) { [...$('leds').children].forEach((el, i) => el.classList.toggle('on', bits[i] === '1')); }
 
